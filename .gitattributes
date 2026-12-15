@@ -1,0 +1,9 @@
+# fim de linha padronizado
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# binários
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary

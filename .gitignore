@@ -1,0 +1,17 @@
+# dados (baixar do Kaggle e colocar em dados/)
+dados/*
+!dados/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# office e sistema
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+catboost_info/

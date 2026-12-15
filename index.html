@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olist: do pedido à bolsa | Gabriel Couto Ricardo</title>
+  <meta name="description" content="Análise de 97 mil pedidos do e-commerce Olist: vendas, entregas, pagamentos, satisfação e métricas de marketing, mais o e-commerce na bolsa, uma estratégia de trading com machine learning e um estudo de renda variável na B3.">
+  <link rel="stylesheet" href="site/estilo.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="conteudo">
+    <a class="marca" href="#topo">Olist em dados</a>
+    <a class="item" href="#vendas">Vendas</a>
+    <a class="item" href="#entregas">Produtos e entregas</a>
+    <a class="item" href="#pagamentos">Pagamentos</a>
+    <a class="item" href="#satisfacao">Satisfação</a>
+    <a class="item" href="#marketing">Marketing</a>
+    <a class="item" href="#mercado">Bolsa</a>
+    <a class="item" href="#trading">Trading</a>
+    <a class="item" href="#renda-variavel">Renda variável</a>
+    <a class="item" href="#apresentacao">Apresentação</a>
+    <a class="item" href="#metodo">Método</a>
+  </div>
+</nav>
+
+<header class="abertura" id="topo">
+  <div class="conteudo">
+    <div class="rotulo">Projeto de storytelling com dados</div>
+    <h1>O que 97 mil pedidos dizem sobre vendas, entregas, pagamentos e satisfação dos clientes da Olist</h1>
+    <p>Pedidos de um marketplace brasileiro entre janeiro de 2017 e agosto de 2018, analisados em cinco partes,
+      do crescimento das vendas até o que o time de marketing deveria acompanhar. Depois, o mesmo setor visto pela
+      bolsa: ações de e-commerce na B3 e nos EUA, uma estratégia de trading testada com machine learning e um estudo de
+      renda variável com 64 ações da B3: risco, fatores e carteiras.</p>
+    <div class="links">
+      <a class="botao cheio" href="apresentacao/olist-storytelling.pdf">Apresentação em PDF</a>
+      <a class="botao" href="apresentacao/olist-storytelling.pptx">Arquivo PowerPoint</a>
+      <a class="botao" href="#metodo">Como foi feito</a>
+    </div>
+  </div>
+</header>
+
+<div class="conteudo">
+  <div class="numeros">
+    <div class="numero"><strong>2,4x</strong><span>pedidos de jan a ago de 2018 contra o mesmo período de 2017</span></div>
+    <div class="numero alerta"><strong>3%</strong><span>dos clientes compraram mais de uma vez em 20 meses</span></div>
+    <div class="numero alerta"><strong>47%</strong><span>dos pedidos atrasados levam nota 1, contra 8% dos que chegam no prazo</span></div>
+    <div class="numero"><strong>77,5%</strong><span>dos clientes satisfeitos, acima da meta de 70%</span></div>
+  </div>
+
+  <!-- ============================================================ cena 1 -->
+  <section id="vendas">
+    <div class="cena-rotulo">Cena 1</div>
+    <h2>Evolução das vendas</h2>
+    <p class="intro">Como as vendas cresceram ao longo do tempo, em que dias e em que horários os clientes compram.</p>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>A receita mensal saiu de R$ 135 mil em janeiro de 2017 e passou de R$ 1 milhão em novembro. Em 2018 ficou nesse patamar.</li>
+        <li>De janeiro a agosto, 2018 teve 2,4x os pedidos do mesmo período de 2017, e todo mês de 2018 vendeu mais que o mesmo mês do ano anterior.</li>
+        <li>Novembro de 2017 (Black Friday) foi o maior mês da série em receita e em pedidos.</li>
+        <li>Segunda a quarta são os dias mais fortes e sábado o mais fraco. Domingo à noite vende como dia útil.</li>
+        <li>Quase ninguém compra entre 1h e 6h. Das 10h às 22h está a maior parte da demanda.</li>
+      </ul>
+    </div>
+
+    <h3>1.1 Pedidos por ano</h3>
+    <p class="pergunta">Comparar anos inteiros engana: 2016 tem só três meses e 2018 termina em agosto. Por isso o segundo gráfico usa o mesmo período nos dois anos.</p>
+    <div class="dupla">
+      <figure><img src="figuras/c1-1-pedidos-por-ano.png" alt="Pedidos por ano" loading="lazy"></figure>
+      <figure><img src="figuras/c1-1-mesmo-periodo.png" alt="Pedidos de janeiro a agosto, 2017 e 2018" loading="lazy"></figure>
+    </div>
+
+    <h3>1.2 Pedidos por mês e ano</h3>
+    <figure><img src="figuras/c1-2-pedidos-mes-ano.png" alt="Pedidos por mês, uma linha por ano" loading="lazy"></figure>
+
+    <h3>1.3 Pedidos por dia da semana</h3>
+    <figure><img src="figuras/c1-3-pedidos-dia-semana.png" alt="Pedidos por dia da semana" loading="lazy"></figure>
+
+    <h3>1.4 Receita por mês e ano</h3>
+    <figure><img src="figuras/c1-4-receita-mes-ano.png" alt="Receita por mês, uma linha por ano" loading="lazy"></figure>
+
+    <h3>1.5 Linha do tempo e comparação ano contra ano</h3>
+    <figure><img src="figuras/c1-5-linha-do-tempo.png" alt="Receita mensal de janeiro de 2017 a agosto de 2018" loading="lazy"></figure>
+    <figure><img src="figuras/c1-5-ano-contra-ano.png" alt="Crescimento de cada mês de 2018 sobre o mesmo mês de 2017" loading="lazy"></figure>
+
+    <h3>1.6 Dia da semana e hora da compra</h3>
+    <figure><img src="figuras/c1-6-matriz-dia-hora.png" alt="Mapa de calor de pedidos por dia da semana e hora" loading="lazy"></figure>
+  </section>
+
+  <!-- ============================================================ cena 2 -->
+  <section id="entregas">
+    <div class="cena-rotulo">Cena 2</div>
+    <h2>Produtos, cidades e entregas</h2>
+    <p class="intro">Agrupando e resumindo os dados para ver onde as vendas se concentram e quanto tempo os pedidos levam para chegar.</p>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>As vendas são concentradas: 5 de 71 categorias somam 41% dos itens, e a cidade de São Paulo faz 16% dos pedidos, 2,2x o Rio de Janeiro.</li>
+        <li>O prazo que o cliente vê na compra é 2,3x o tempo real de entrega (mediana de 23 dias contra 10). Só 8% dos pedidos atrasam, mas um prazo de três semanas na vitrine pode custar vendas.</li>
+        <li>A entrega ficou mais lenta depois da Black Friday (14,2 dias em fevereiro de 2018) e melhorou ao longo do ano.</li>
+        <li>O tipo de produto pesa no prazo: alimentos chegam em 7 dias, móveis de escritório em 19.</li>
+        <li>Somar o dataset sem tratar as repetições infla o faturamento em 29%.</li>
+      </ul>
+    </div>
+
+    <h3>Categorias e cidades que mais compram</h3>
+    <figure><img src="figuras/c2-1-top-categorias.png" alt="Categorias com mais itens vendidos" loading="lazy"></figure>
+    <figure><img src="figuras/c2-2-top-cidades.png" alt="Cidades com mais pedidos" loading="lazy"></figure>
+
+    <h3>Tempo de entrega e prazo prometido</h3>
+    <figure><img src="figuras/c2-3-tempo-entrega.png" alt="Tempo de entrega por mês" loading="lazy"></figure>
+    <figure><img src="figuras/c2-4-prazo-estimado.png" alt="Prazo estimado contra entrega real" loading="lazy"></figure>
+
+    <h3>Categorias mais rápidas e mais lentas</h3>
+    <div class="dupla">
+      <figure><img src="figuras/c2-5-categorias-rapidas.png" alt="Categorias com entrega mais rápida" loading="lazy"></figure>
+      <figure><img src="figuras/c2-6-categorias-lentas.png" alt="Categorias com entrega mais lenta" loading="lazy"></figure>
+    </div>
+
+    <h3>Volume de pedidos e o cuidado com o faturamento</h3>
+    <figure><img src="figuras/c2-7-volume-pedidos.png" alt="Volume de pedidos por mês" loading="lazy"></figure>
+    <figure><img src="figuras/c2-8-faturamento.png" alt="Faturamento somado direto no dataset contra o faturamento sem repetições" loading="lazy"></figure>
+  </section>
+
+  <!-- ============================================================ cena 3 -->
+  <section id="pagamentos">
+    <div class="cena-rotulo">Cena 3</div>
+    <h2>Pagamentos</h2>
+    <p class="intro">Como os clientes pagam, quanto parcelam e em que dias o dinheiro entra.</p>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>Cartão de crédito domina: 74% dos pagamentos e 78% do valor. Boleto vem depois, com 19%.</li>
+        <li>Voucher aparece em valores baixos (mediana de R$ 39), mais como complemento do que como meio principal.</li>
+        <li>67% das compras no cartão são parceladas. Em 10x a compra média é 4,3x a compra à vista, com parcela perto de R$ 42.</li>
+        <li>Sábado é o dia de menor faturamento em 12 de 20 meses. Em novembro de 2017 as sextas-feiras levaram 22% da receita do mês, puxadas pela Black Friday.</li>
+        <li>Relógios e presentes é só a 7ª categoria em itens, mas a 2ª em faturamento, com ticket médio de R$ 201.</li>
+      </ul>
+    </div>
+
+    <h3>Escala logarítmica</h3>
+    <p class="pergunta">Os valores de pagamento têm cauda longa: na escala linear quase tudo se espreme no começo do eixo.</p>
+    <figure><img src="figuras/c3-0-escala-log.png" alt="Distribuição dos valores de pagamento em escala linear e logarítmica" loading="lazy"></figure>
+
+    <h3>3.1 Meios de pagamento, em três visões</h3>
+    <figure><img src="figuras/c3-1-meios-pagamento.png" alt="Participação de cada meio de pagamento" loading="lazy"></figure>
+    <figure><img src="figuras/c3-1-valores-por-meio.png" alt="Valores de pagamento por meio" loading="lazy"></figure>
+    <figure><img src="figuras/c3-1-densidade.png" alt="Distribuição dos valores por meio de pagamento" loading="lazy"></figure>
+
+    <h3>3.2 Número de parcelas e valor da parcela</h3>
+    <figure><img src="figuras/c3-2-parcelas.png" alt="Valor da compra e da parcela por número de parcelas" loading="lazy"></figure>
+
+    <h3>3.3 Faturamento por dia da semana ao longo do tempo</h3>
+    <figure><img src="figuras/c3-3-dia-semana-mes.png" alt="Faturamento por dia da semana em cada mês" loading="lazy"></figure>
+
+    <h3>3.4 Categorias por faturamento</h3>
+    <figure><img src="figuras/c3-4-top-categorias-faturamento.png" alt="Dez categorias com maior faturamento" loading="lazy"></figure>
+  </section>
+
+  <!-- ============================================================ cena 4 -->
+  <section id="satisfacao">
+    <div class="cena-rotulo">Cena 4</div>
+    <h2>Satisfação dos clientes</h2>
+    <p class="intro">O que as avaliações dizem e o que mais pesa nelas. Cada pedido conta uma vez, mesmo tendo várias linhas no dataset.</p>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>58% dos pedidos levam nota 5 e 77,5% dos clientes ficam satisfeitos, acima da meta de 70%.</li>
+        <li>O que mais derruba a nota é o atraso: no prazo, 8% dos pedidos levam nota 1; atrasados, 47%. Com 4 dias ou mais de atraso a média fica abaixo de 2,5.</li>
+        <li>Chegar antes do prazo não aumenta a nota. Chegar depois derruba.</li>
+        <li>As piores notas (nov/17, fev/18 e mar/18) coincidem com os meses de mais atraso, entre 14% e 21% dos pedidos.</li>
+        <li>Móveis de escritório tem a pior nota (3,62) e a entrega mais lenta. Nos estados, a nota vai de 4,20 em SP a 3,68 em RR.</li>
+      </ul>
+    </div>
+
+    <h3>Distribuição das notas</h3>
+    <figure><img src="figuras/c4-0-distribuicao-notas.png" alt="Distribuição das notas de 1 a 5" loading="lazy"></figure>
+
+    <h3>Atraso e nota</h3>
+    <figure><img src="figuras/c4-1-atraso-nota.png" alt="Nota média por situação da entrega em relação ao prazo" loading="lazy"></figure>
+
+    <h3>4.1 Avaliações por mês e por dia da semana</h3>
+    <figure><img src="figuras/c4-2-nota-por-mes.png" alt="Nota média por mês e percentual de pedidos atrasados" loading="lazy"></figure>
+    <figure><img src="figuras/c4-3-nota-dia-semana.png" alt="Nota média por dia da semana da compra" loading="lazy"></figure>
+
+    <h3>4.2 Nota por categoria</h3>
+    <figure><img src="figuras/c4-4-nota-categorias.png" alt="Categorias com melhor e pior nota" loading="lazy"></figure>
+    <figure><img src="figuras/c4-5-categorias-entrega-nota.png" alt="Nota média contra tempo de entrega por categoria" loading="lazy"></figure>
+
+    <h3>4.3 Nota por estado</h3>
+    <figure><img src="figuras/c4-6-nota-por-estado.png" alt="Nota média por estado" loading="lazy"></figure>
+    <figure><img src="figuras/c4-7-estados-entrega-nota.png" alt="Nota média contra tempo de entrega por estado" loading="lazy"></figure>
+
+    <h3>4.4 Nível de satisfação</h3>
+    <figure><img src="figuras/c4-8-satisfacao.png" alt="Percentual de clientes satisfeitos, neutros e insatisfeitos" loading="lazy"></figure>
+  </section>
+
+  <!-- ============================================================ cena 5 -->
+  <section id="marketing">
+    <div class="cena-rotulo">Cena 5</div>
+    <h2>Métricas para o time de marketing</h2>
+    <p class="intro">Indicadores gerais e específicos do negócio, e alguns exemplos de quando trocar o tipo de gráfico.</p>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>Receita, pedidos e clientes mais que dobraram de 2017 para 2018. O ticket médio ficou em R$ 161: o crescimento veio de clientes novos.</li>
+        <li>Só 3% dos clientes compraram mais de uma vez em 20 meses. Recompra é a maior oportunidade que os dados mostram.</li>
+        <li>As 5 maiores categorias trazem 41% da receita de 2018. Entre as grandes, relógios e presentes foi a que mais cresceu, 3,5x.</li>
+        <li>Informática e acessórios cai pela metade no fim de semana. Presentes e casa seguram melhor.</li>
+        <li>De cada 100 pedidos, 74 chegam no prazo e recebem nota 4 ou 5. A maior perda do funil está depois da entrega.</li>
+      </ul>
+    </div>
+
+    <h3>5.1 Métricas horizontais</h3>
+    <figure><img src="figuras/c5-1-metricas-horizontais.png" alt="Receita, pedidos, clientes, ticket médio e categorias em 2018" loading="lazy"></figure>
+
+    <h3>5.2 Métricas verticais</h3>
+    <figure><img src="figuras/c5-2-receita-categorias-2018.png" alt="Receita das 20 maiores categorias em 2018" loading="lazy"></figure>
+
+    <h3>5.3 Receita por categoria, ano e mês</h3>
+    <p class="pergunta">Quatro dimensões num gráfico só não funcionam. Ano e mês viraram um eixo de tempo e cada categoria ganhou o próprio painel.</p>
+    <figure><img src="figuras/c5-3-categorias-por-mes.png" alt="Receita mensal das 8 maiores categorias" loading="lazy"></figure>
+
+    <h3>5.4 Receita por hora: barras contra pizza</h3>
+    <figure><img src="figuras/c5-4-receita-por-hora.png" alt="Receita por hora em pizza e em barras" loading="lazy"></figure>
+
+    <h3>5.5 Vendas por categoria e dia da semana</h3>
+    <figure><img src="figuras/c5-5-categorias-dia-semana.png" alt="Mapa de calor da receita de cada categoria por dia da semana" loading="lazy"></figure>
+
+    <h3>5.6 Participação das categorias no fim de semana</h3>
+    <figure><img src="figuras/c5-6-mix-fim-de-semana.png" alt="Participação de cada categoria em dias úteis e no fim de semana" loading="lazy"></figure>
+
+    <h3>5.7 Funil de pedidos</h3>
+    <p class="pergunta">Funil serve para etapas em sequência. Em vez de um funil de categorias, aqui está o caminho do pedido até uma boa avaliação.</p>
+    <figure><img src="figuras/c5-7-funil-pedidos.png" alt="Funil do pedido feito até a boa avaliação" loading="lazy"></figure>
+  </section>
+
+</div>
+
+<!-- ============================================================ mercado -->
+<div class="mercado">
+<div class="conteudo">
+  <section id="mercado">
+    <div class="cena-rotulo">Cena 6</div>
+    <h2>O e-commerce na bolsa</h2>
+    <p class="intro">O que o mercado financeiro fazia enquanto a Olist crescia 7x, e o que aconteceu depois com as
+      empresas de e-commerce listadas na B3 e nos EUA. Dados da série histórica oficial da B3 (COTAHIST), do Yahoo
+      Finance e do Banco Central (CDI e dólar).</p>
+
+    <div class="numeros escuros">
+      <div class="numero"><strong>8,1x</strong><span>MGLU3 de jan/2017 a ago/2018, contra 7,3x da receita da Olist</span></div>
+      <div class="numero baixa"><strong>-95%</strong><span>MGLU3 abaixo do pico em nov/2026</span></div>
+      <div class="numero"><strong>+8592%</strong><span>Amazon em reais de 2012 a 2026, o melhor dos oito ativos</span></div>
+      <div class="numero baixa"><strong>-99%</strong><span>Casas Bahia e Americanas no mesmo período</span></div>
+    </div>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>O COTAHIST traz o preço sem ajuste: o desdobramento de 8 para 1 da MGLU3 em 2017 aparece como queda de 87%. Antes de qualquer conta, é preciso ajustar.</li>
+        <li>No período da Olist, Magazine Luiza subiu 8,1x, B2W 2,2x e o Ibovespa 1,2x. Lojas Americanas ficou em 0,9x.</li>
+        <li>Nos níveis, a receita da Olist tem correlação de até 0,89 com as ações. Nas variações mensais, a relação quase some.</li>
+        <li>O CDI caiu de 13,6% para 6,4% ao ano durante o período, cenário que favorece consumo e ações de crescimento.</li>
+        <li>Doze anos depois, Amazon e Mercado Livre tiveram o melhor retorno por risco. Casas Bahia e Americanas perderam 99%.</li>
+      </ul>
+    </div>
+
+    <h3>6.1 Dado oficial não é dado pronto</h3>
+    <figure><img src="figuras/c6-1-desdobramento.png" alt="Fechamento de MGLU3 sem ajuste e ajustado pelo desdobramento" loading="lazy"></figure>
+
+    <h3>6.2 Olist contra a bolsa em 2017 e 2018</h3>
+    <figure><img src="figuras/c6-2-olist-x-bolsa.png" alt="Receita da Olist e ações de varejo em base 100" loading="lazy"></figure>
+
+    <h3>6.3 Correlação de nível engana</h3>
+    <figure><img src="figuras/c6-3-correlacao-espuria.png" alt="Correlação da receita da Olist com ativos, em nível e em variação mensal" loading="lazy"></figure>
+
+    <h3>6.4 Juros e dólar</h3>
+    <figure><img src="figuras/c6-4-juros-dolar.png" alt="CDI anualizado e dólar de 2012 a 2026" loading="lazy"></figure>
+
+    <h3>6.5 Doze anos depois</h3>
+    <figure><img src="figuras/c6-5-doze-anos.png" alt="Retorno acumulado em reais de ações de e-commerce e índices" loading="lazy"></figure>
+    <figure><img src="figuras/c6-6-drawdown.png" alt="Queda desde o pico de cada ativo" loading="lazy"></figure>
+
+    <h3>6.6 Correlação e risco</h3>
+    <figure><img src="figuras/c6-7-correlacao-ativos.png" alt="Mapa de calor de correlação entre os ativos e o dólar" loading="lazy"></figure>
+    <figure><img src="figuras/c6-8-risco-retorno.png" alt="Retorno anual contra volatilidade de cada ativo" loading="lazy"></figure>
+  </section>
+
+  <section id="trading">
+    <div class="cena-rotulo">Cena 7</div>
+    <h2>Estratégia de trading com machine learning</h2>
+    <p class="intro">Segui o roteiro do notebook <a href="https://www.kaggle.com/code/shtrausslearning/building-an-asset-trading-strategy">Building
+      an Asset Trading Strategy</a>, do Kaggle, com MGLU3 no lugar do bitcoin: sinal de cruzamento de médias, indicadores
+      técnicos, 8 classificadores, importância de variáveis e redução de dimensionalidade. Depois fui além do original,
+      com uma referência ingênua, previsão do futuro de verdade e backtest com custos.</p>
+
+    <div class="numeros escuros">
+      <div class="numero"><strong>88%</strong><span>de acerto do XGBoost no sinal de compra, como no original</span></div>
+      <div class="numero baixa"><strong>97%</strong><span>de acerto de "repetir o sinal de ontem", sem modelo nenhum</span></div>
+      <div class="numero"><strong>56%</strong><span>prevendo a direção do preço em 5 pregões, contra 54% de um chute fixo</span></div>
+      <div class="numero"><strong>-74%</strong><span>queda máxima seguindo a tendência, contra -98% de ficar comprado</span></div>
+    </div>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>Só com preço e volume os modelos acertam de 39% a 63%. Com indicadores técnicos, o XGBoost chega a 88%, mesmo salto do notebook original.</li>
+        <li>Esse acerto não é previsão: o alvo é feito com médias móveis do preço de hoje, e repetir o sinal de ontem acerta 97%.</li>
+        <li>Quando o alvo é o preço daqui a 5 pregões, o melhor modelo fica 2,4 pontos acima de um chute fixo, dentro da margem de erro.</li>
+        <li>No backtest de 2016 a 2026, sair da MGLU3 quando a tendência vira limitou a queda a 74%. O modelo e a regra simples de médias tiveram Sharpe parecido.</li>
+        <li>Em Mercado Livre, Amazon e S&amp;P 500, ficar comprado teve o melhor Sharpe. O modelo só ganhou em MGLU3.</li>
+      </ul>
+    </div>
+
+    <h3>7.1 O alvo: cruzamento de médias móveis</h3>
+    <figure><img src="figuras/c7-1-alvo.png" alt="Preço de MGLU3 com médias de 10 e 60 dias e o sinal de compra e venda" loading="lazy"></figure>
+
+    <h3>7.2 Indicadores técnicos</h3>
+    <figure><img src="figuras/c7-2-indicadores.png" alt="Médias, RSI, estocástico e ROC de MGLU3 em 2020 e 2021" loading="lazy"></figure>
+    <figure><img src="figuras/c7-3-correlacao-sinal.png" alt="Correlação de cada variável com o sinal de compra" loading="lazy"></figure>
+
+    <h3>7.3 Oito modelos, com e sem indicadores</h3>
+    <p class="pergunta">Validação cruzada em 5 partes respeitando a ordem do tempo, e acerto em treino, teste e base inteira.</p>
+    <figure><img src="figuras/c7-4-modelos-base.png" alt="Acerto dos 8 modelos só com preço e volume" loading="lazy"></figure>
+    <figure><img src="figuras/c7-5-modelos-indicadores.png" alt="Acerto dos 8 modelos com indicadores técnicos" loading="lazy"></figure>
+
+    <h3>7.4 Importância das variáveis e redução de dimensionalidade</h3>
+    <figure><img src="figuras/c7-6-importancia.png" alt="Importância das variáveis somando seis métodos" loading="lazy"></figure>
+    <figure><img src="figuras/c7-7-reducao.png" alt="Acerto no teste por método de redução, escala e modelo" loading="lazy"></figure>
+
+    <h3>7.5 O detalhe que o original não mostra</h3>
+    <p class="pergunta">Uma regra sem modelo, "o sinal de amanhã é igual ao de hoje", serve de referência. Depois o alvo passa a ser o futuro.</p>
+    <figure><img src="figuras/c7-8-horizonte.png" alt="Acerto dos modelos e da regra ingênua por horizonte de previsão" loading="lazy"></figure>
+    <figure><img src="figuras/c7-9-direcao.png" alt="Acerto ao prever a direção do preço em 5 pregões" loading="lazy"></figure>
+
+    <h3>7.6 Backtest</h3>
+    <p class="pergunta">Decisão no fechamento, execução no pregão seguinte, 0,10% de custo por troca e CDI quando fora da ação. O modelo é retreinado todo ano só com o passado.</p>
+    <figure><img src="figuras/c7-10-backtest.png" alt="Patrimônio de R$ 100 investidos em 2016 em cada estratégia" loading="lazy"></figure>
+    <figure><img src="figuras/c7-11-ativos.png" alt="Sharpe de cada estratégia em seis ativos" loading="lazy"></figure>
+  </section>
+
+  <section id="renda-variavel">
+    <div class="cena-rotulo">Cena 8</div>
+    <h2>Renda variável na B3: risco, fatores e carteiras</h2>
+    <p class="intro">64 ações líquidas de 10 setores, de 2012 a novembro de 2026. Formato dos retornos, volatilidade,
+      beta, correlação, fatores construídos com os próprios dados, cinco regras de carteira testadas fora da amostra com
+      custos e backtest de VaR.</p>
+
+    <div class="numeros escuros">
+      <div class="numero baixa"><strong>11,0%</strong><span>ao ano do BOVA11 de 2014 a 2026, contra 10,1% do CDI</span></div>
+      <div class="numero"><strong>68x</strong><span>mais dias além de 4 desvios do que a curva normal prevê</span></div>
+      <div class="numero"><strong>-35%</strong><span>queda máxima da carteira de mínima variância, contra -47% do BOVA11</span></div>
+      <div class="numero"><strong>0,54</strong><span>Sharpe da melhor regra de carteira, contra 0,16 do BOVA11</span></div>
+    </div>
+
+    <div class="achados">
+      <h4>O que eu encontrei</h4>
+      <ul>
+        <li>O prêmio da bolsa foi pequeno: o BOVA11 rendeu menos de um ponto ao ano acima do CDI, com 24% de volatilidade.</li>
+        <li>Oito setores diferentes lideraram em 15 anos. Consumo e varejo subiu 112% em 2017 e caiu 57% em 2024.</li>
+        <li>O Ibovespa teve 16 dias além de 4 desvios; pela normal seriam 0,2. Os piores: março de 2020 e 26/10/2026.</li>
+        <li>Beta alto não pagou mais: Sharpe mediano de 0,20 no terço de beta baixo e 0,10 no alto.</li>
+        <li>Empresas domésticas e exportadoras formam dois blocos que pouco se correlacionam.</li>
+        <li>Todas as regras de carteira bateram o BOVA11 com custos. A mínima variância teve a menor queda sem precisar prever retorno.</li>
+        <li>No backtest de VaR de 99%, só o histórico passou no teste de Kupiec. A curva normal subestima o risco.</li>
+      </ul>
+    </div>
+
+    <h3>8.1 Setores ano a ano</h3>
+    <figure><img src="figuras/c8-1-setores-por-ano.png" alt="Mapa de calor do retorno anual de cada setor da B3 de 2012 a 2026" loading="lazy"></figure>
+
+    <h3>8.2 Caudas gordas e volatilidade</h3>
+    <figure><img src="figuras/c8-2-caudas.png" alt="Distribuição dos retornos diários do Ibovespa contra a curva normal" loading="lazy"></figure>
+    <figure><img src="figuras/c8-3-volatilidade.png" alt="Volatilidade do Ibovespa e autocorrelação dos retornos" loading="lazy"></figure>
+
+    <h3>8.3 Beta</h3>
+    <figure><img src="figuras/c8-4-beta-sharpe.png" alt="Beta contra Sharpe de 64 ações da B3" loading="lazy"></figure>
+    <figure><img src="figuras/c8-5-beta-movel.png" alt="Beta móvel de MGLU3, ITUB4, VALE3 e TAEE11" loading="lazy"></figure>
+
+    <h3>8.4 Correlação</h3>
+    <p class="pergunta">Ações reordenadas por agrupamento hierárquico: as mais parecidas ficam lado a lado.</p>
+    <figure><img src="figuras/c8-6-correlacao-clusters.png" alt="Matriz de correlação das ações agrupadas" loading="lazy"></figure>
+
+    <h3>8.5 Fatores</h3>
+    <p class="pergunta">Todo mês, terço comprado menos terço vendido por momento, volatilidade e retorno do último mês.</p>
+    <figure><img src="figuras/c8-7-fatores.png" alt="Retorno acumulado dos fatores momento, baixa volatilidade, reversão e mercado" loading="lazy"></figure>
+
+    <h3>8.6 Carteiras fora da amostra</h3>
+    <p class="pergunta">Rebalanceamento mensal só com dados do passado, 0,10% de custo por troca e no máximo 10% por ação nas otimizadas.</p>
+    <figure><img src="figuras/c8-8-carteiras.png" alt="Patrimônio de cinco regras de carteira e do BOVA11 desde 2014" loading="lazy"></figure>
+    <figure><img src="figuras/c8-9-carteiras-risco-retorno.png" alt="Retorno contra volatilidade das carteiras" loading="lazy"></figure>
+    <figure><img src="figuras/c8-10-pesos-setor.png" alt="Peso de cada setor na carteira de mínima variância" loading="lazy"></figure>
+
+    <h3>8.7 VaR e expected shortfall</h3>
+    <figure><img src="figuras/c8-11-var.png" alt="Retorno diário do Ibovespa e VaR de 99% por três métodos" loading="lazy"></figure>
+  </section>
+</div>
+</div>
+
+<div class="conteudo">
+
+  <!-- ============================================================ apresentação -->
+  <section id="apresentacao">
+    <div class="cena-rotulo">Para a área de negócio</div>
+    <h2>A apresentação</h2>
+    <p class="intro">A história em 24 slides: a operação da Olist com cinco recomendações e, depois, o setor visto pela bolsa. Gráficos nativos do PowerPoint sempre que possível. Use as setas do teclado para navegar.</p>
+
+    <div class="slides">
+      <div class="slide-atual"><img id="slide" src="apresentacao/slides/slide-01.png" alt="Slide 1 de 24"></div>
+      <div class="controles">
+        <button id="anterior" type="button">Anterior</button>
+        <span class="contador" id="contador">1 / 24</span>
+        <button id="proximo" type="button">Próximo</button>
+      </div>
+      <div class="miniaturas" id="miniaturas"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ método -->
+  <section id="metodo">
+    <div class="cena-rotulo">Bastidores</div>
+    <h2>Como foi feito</h2>
+    <p class="intro">O projeto parte do material do curso de storytelling da Data Science Academy. Refiz as análises
+      corrigindo alguns pontos do material original e redesenhei os gráficos para apresentação.</p>
+
+    <div class="nota-tecnica">
+      Cada linha do dataset é uma combinação de pedido, item e pagamento. Somar <code>payment_value</code> direto
+      dá R$ 20,2 milhões, quando a receita real é R$ 15,6 milhões. Pedidos foram contados por <code>order_id</code>
+      único e a receita somada sem repetir pagamentos.
+    </div>
+
+    <div class="metodo">
+      <div>
+        <h4>Recorte</h4>
+        <p>Meses completos, de janeiro de 2017 a agosto de 2018. 2016 tem só três meses e setembro de 2018, um pedido.
+          Cancelados e indisponíveis ficaram de fora, menos no funil.</p>
+      </div>
+      <div>
+        <h4>Medidas</h4>
+        <p>Medianas para tempo de entrega, já que poucos pedidos extremos puxam a média. Categorias só entram nas
+          comparações com pelo menos 100 itens ou pedidos.</p>
+      </div>
+      <div>
+        <h4>Gráficos</h4>
+        <p>O título diz a conclusão e o subtítulo diz o que está sendo medido. Uma cor de destaque, o resto em cinza,
+          rótulos direto nos dados e sem eixo duplo.</p>
+      </div>
+      <div>
+        <h4>Ferramentas</h4>
+        <p>Python com pandas, matplotlib e seaborn nos notebooks; python-pptx para montar a apresentação a partir dos
+          dados. Todo gráfico pode ser refeito rodando os notebooks.</p>
+      </div>
+      <div>
+        <h4>Dados de mercado</h4>
+        <p>Série histórica oficial da B3 (arquivos COTAHIST), preços ajustados do Yahoo Finance via yfinance e CDI e
+          dólar da API SGS do Banco Central. Tudo é baixado na primeira execução e fica em cache local.</p>
+      </div>
+      <div>
+        <h4>Modelos</h4>
+        <p>scikit-learn, XGBoost, CatBoost e SHAP. Divisão de treino e teste sempre no tempo, sem embaralhar, e
+          backtest com a decisão de um dia aplicada só no pregão seguinte. Carteiras com covariância de Ledoit-Wolf e
+          otimização com scipy.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Gabriel Couto Ricardo. Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian
+    E-Commerce Public Dataset by Olist</a>, licença CC BY-NC-SA 4.0. Dados de mercado: B3, Yahoo Finance e Banco
+    Central do Brasil. Nada aqui é recomendação de investimento.
+  </footer>
+</div>
+
+<div class="ampliada"><img alt=""></div>
+<script src="site/site.js"></script>
+</body>
+</html>
