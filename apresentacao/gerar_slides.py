@@ -35,21 +35,15 @@ TEXTO = RGBColor(0x19, 0x19, 0x19)
 TEXTO_2 = RGBColor(0x66, 0x66, 0x66)
 ESCURO = RGBColor(0x14, 0x23, 0x3C)
 BRANCO = RGBColor(0xFF, 0xFF, 0xFF)
-FUNDO_CARD = RGBColor(0xF1, 0xF5, 0xFB)
 FONTE = 'Calibri'
 
 # tema escuro das cenas de mercado (mesmas cores dos notebooks)
 M_FUNDO = RGBColor(0x0D, 0x11, 0x17)
-M_PAINEL = RGBColor(0x16, 0x1B, 0x22)
 M_TEXTO = RGBColor(0xE6, 0xED, 0xF3)
 M_TEXTO_2 = RGBColor(0x8B, 0x94, 0x9E)
 M_ALTA = RGBColor(0x16, 0xC7, 0x84)
-M_BAIXA = RGBColor(0xEA, 0x39, 0x43)
 M_OURO = RGBColor(0xF5, 0xB7, 0x00)
 M_CIANO = RGBColor(0x3F, 0xA7, 0xFF)
-M_ROXO = RGBColor(0xA3, 0x71, 0xF7)
-M_ROSA = RGBColor(0xFF, 0x6B, 0x9D)
-M_NEUTRO = RGBColor(0x4B, 0x55, 0x63)
 FIGURAS = AQUI.parent / 'figuras'
 
 # números das cenas 6 a 8, tirados dos notebooks de mercado
@@ -213,22 +207,28 @@ def fundo(slide, cor):
 
 
 def cabecalho(slide, secao, titulo, n_slide):
-    texto(slide, 0.6, 0.38, 10, 0.3, secao.upper(), tam=12, cor=AZUL, negrito=True, nome='secao')
+    texto(slide, 0.6, 0.4, 10, 0.3, secao, tam=13, cor=TEXTO_2, nome='secao')
     texto(slide, 0.6, 0.68, 12.1, 1.2, titulo, tam=30, negrito=True, nome='titulo')
     texto(slide, 0.6, 7.0, 8, 0.25, 'Fonte: Olist, pedidos de jan/2017 a ago/2018', tam=10, cor=TEXTO_2, nome='fonte')
     texto(slide, 12.0, 7.0, 0.73, 0.25, str(n_slide), tam=10, cor=TEXTO_2, alinhar=PP_ALIGN.RIGHT, nome='numero')
 
 
-def card(slide, x, y, w, h, numero, legenda, cor_num=AZUL, tam_num=40):
-    forma = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-    forma.adjustments[0] = 0.08
+def fio(slide, x, y, w, h, cor):
+    forma = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     forma.fill.solid()
-    forma.fill.fore_color.rgb = FUNDO_CARD
+    forma.fill.fore_color.rgb = cor
     forma.line.fill.background()
     forma.shadow.inherit = False
-    topo = y + 0.25
-    texto(slide, x + 0.3, topo, w - 0.6, tam_num / 72 + 0.1, numero, tam=tam_num, cor=cor_num, negrito=True)
-    texto(slide, x + 0.3, topo + tam_num / 72 + 0.25, w - 0.6, h - tam_num / 72 - 0.6, legenda, tam=14)
+    return forma
+
+
+def card(slide, x, y, w, h, numero, legenda, cor_num=AZUL, tam_num=40, cor_legenda=TEXTO):
+    # número de apoio ao lado do gráfico: fio fino em cima, sem caixa
+    tam_num = min(tam_num, 32)
+    fio(slide, x, y, w, 0.03, cor_num)
+    topo = y + 0.18
+    texto(slide, x, topo, w, tam_num / 72 + 0.1, numero, tam=tam_num, cor=cor_num, negrito=True)
+    texto(slide, x, topo + tam_num / 72 + 0.2, w, h - tam_num / 72 - 0.4, legenda, tam=14, cor=cor_legenda)
 
 
 def nota(slide, x, y, w, linhas, tam=16):
@@ -396,30 +396,37 @@ def montar(n, pasta_tmp):
 
     # 1. capa
     s = novo(escuro=True)
-    texto(s, 0.8, 1.9, 11.5, 0.4, 'PROJETO DE STORYTELLING COM DADOS', tam=14, cor=AZUL_CLARO, negrito=True)
-    texto(s, 0.8, 2.4, 11.5, 2.2, 'O que 97 mil pedidos dizem sobre vendas, entregas, pagamentos e satisfação '
-                                  'dos clientes da Olist', tam=40, cor=BRANCO, negrito=True)
-    texto(s, 0.8, 4.75, 11, 0.4, 'E-commerce brasileiro, janeiro de 2017 a agosto de 2018', tam=18, cor=AZUL_CLARO)
+    texto(s, 0.8, 1.9, 11.5, 0.4, 'Olist: do pedido à bolsa', tam=16, cor=AZUL_CLARO)
+    texto(s, 0.8, 2.4, 11.5, 2.2, 'A Olist cresceu com clientes novos, mas quase nenhum volta, e o atraso na '
+                                  'entrega é o que mais derruba a nota', tam=40, cor=BRANCO, negrito=True)
+    texto(s, 0.8, 4.75, 11, 0.4, '97 mil pedidos de um marketplace brasileiro, de janeiro de 2017 a agosto de 2018', tam=18, cor=AZUL_CLARO)
     texto(s, 0.8, 6.4, 8, 0.4, 'Gabriel Couto Ricardo', tam=16, cor=BRANCO, negrito=True)
     s.notes_slide.notes_text_frame.text = (
         'Apresentação para a área de negócio e marketing. Em poucos minutos: como as vendas evoluíram, onde estão '
         'os gargalos de entrega, o quanto isso pesa na satisfação e o que os pagamentos dizem sobre o cliente.')
 
-    # 2. resumo
+    # 2. resumo: quatro linhas, número à esquerda e o que ele quer dizer à direita
     s = novo()
-    cabecalho(s, 'Resumo', 'Quatro números para guardar', num)
-    cards = [
-        (f'{br(mult_pedidos)}x', 'pedidos de jan a ago de 2018 em relação ao mesmo período de 2017', AZUL),
-        (f'{n["recompra"] * 100:.0f}%', 'dos clientes compraram mais de uma vez em 20 meses', LARANJA),
-        (f'{nota1[True] * 100:.0f}%', f'dos pedidos atrasados levam nota 1, contra {nota1[False] * 100:.0f}% '
-                                       'dos que chegam no prazo', LARANJA),
-        (f'{niveis["Satisfeito"] * 100:.0f}%', 'dos clientes estão satisfeitos, acima da meta de 70%', AZUL),
+    cabecalho(s, 'Resumo', 'A Olist cresceu com clientes novos; recompra e prazo de entrega são as maiores oportunidades', num)
+    linhas = [
+        (f'{br(mult_pedidos)}x', AZUL, 'pedidos de janeiro a agosto de 2018 contra o mesmo período de 2017',
+         'O ticket médio ficou parado: quem cresceu foi a base de clientes.'),
+        (f'{n["recompra"] * 100:.0f}%', LARANJA, 'dos clientes compraram mais de uma vez em 20 meses',
+         'Quase toda venda é a primeira e a última daquele cliente.'),
+        (f'{nota1[True] * 100:.0f}%', LARANJA, f'dos pedidos atrasados levam nota 1, contra {nota1[False] * 100:.0f}% '
+                                                'dos que chegam no prazo',
+         f'Só {n["pct_atraso"] * 100:.0f}% atrasam, mas é o que mais pesa na avaliação.'),
+        (f'{br(niveis["Satisfeito"] * 100)}%', AZUL, 'dos clientes satisfeitos, acima da meta de 70%',
+         'A meta está batida; a nota cai justamente nos meses de mais atraso.'),
     ]
-    for i, (num_card, leg, cor) in enumerate(cards):
-        card(s, 0.6 + i * 3.07, 2.2, 2.82, 2.7, num_card, leg, cor_num=cor)
-    texto(s, 0.6, 5.5, 12, 1.0, 'As vendas cresceram trazendo clientes novos, mas quase nenhum volta. Entregar no '
-                               'prazo e fazer o cliente comprar de novo são as duas maiores oportunidades.',
-          tam=18, cor=TEXTO_2)
+    topo, alt = 2.05, 1.12
+    for i, (valor, cor, oque, leitura) in enumerate(linhas):
+        y = topo + i * alt
+        fio(s, 0.6, y, 12.1, 0.01, CINZA)
+        texto(s, 0.6, y + 0.2, 2.2, 0.7, valor, tam=32, cor=cor, negrito=True)
+        texto(s, 3.0, y + 0.22, 4.6, 0.8, oque, tam=15)
+        texto(s, 7.9, y + 0.22, 4.8, 0.8, leitura, tam=15, cor=TEXTO_2)
+    fio(s, 0.6, topo + 4 * alt, 12.1, 0.01, CINZA)
     s.notes_slide.notes_text_frame.text = (
         'Se a reunião acabar aqui, estes são os quatro números que importam. Os próximos slides mostram de onde '
         'cada um vem.')
@@ -457,7 +464,7 @@ def montar(n, pasta_tmp):
     for i, (valor, nome, v) in enumerate(kpis):
         card(s, 0.6 + i * 3.07, 2.1, 2.82, 2.0, valor, f'{nome}, {v * 100:+.0f}% sobre 2017'.replace('.', ','),
              cor_num=AZUL if v > 0.05 else TEXTO_2, tam_num=34)
-    card(s, 0.6, 4.4, 2.82, 2.2, f'{br(n["recompra"] * 100)}%', 'dos clientes fizeram mais de um pedido em 20 meses',
+    card(s, 0.6, 4.4, 2.82, 2.2, f'{n["recompra"] * 100:.0f}%', 'dos clientes fizeram mais de um pedido em 20 meses',
          cor_num=LARANJA, tam_num=34)
     nota(s, 3.8, 4.55, 8.9, [
         'Janeiro a agosto de 2018 comparado com o mesmo período de 2017.',
@@ -588,7 +595,7 @@ def montar(n, pasta_tmp):
 
     # 13. satisfação
     s = novo()
-    cabecalho(s, 'Satisfação', f'{niveis["Satisfeito"] * 100:.0f}% dos clientes estão satisfeitos, acima da meta '
+    cabecalho(s, 'Satisfação', f'{br(niveis["Satisfeito"] * 100)}% dos clientes estão satisfeitos, acima da meta '
                                'de 70%', num)
     card(s, 0.6, 2.1, 3.9, 2.4, f'{br(niveis["Satisfeito"] * 100)}%', 'dos clientes satisfeitos (média das notas '
                                                                      'acima de 3). Meta: 70%', tam_num=48)
@@ -607,7 +614,7 @@ def montar(n, pasta_tmp):
                                'e recebem nota 4 ou 5', num)
     grafico_barras(s, 0.5, 1.9, 8.6, 4.6, list(funil.index), list(funil.values),
                    [AZUL_CLARO, AZUL_CLARO, AZUL_CLARO, AZUL], '#,##0', maximo=funil.iloc[0] * 1.15)
-    card(s, 9.5, 2.1, 3.3, 2.15, f'-{mil(perda.iloc[-1])}', 'pedidos entregues no prazo que ainda não receberam '
+    card(s, 9.5, 2.1, 3.3, 2.15, f'-{mil(perda.iloc[-1])}', 'pedidos entregues no prazo que não tiveram '
                                                            'nota 4 ou 5', cor_num=LARANJA, tam_num=36)
     texto(s, 9.5, 4.55, 3.3, 2.0, 'A maior perda do funil está depois da entrega: qualidade do produto e descrição '
                                   'do anúncio também pesam.', tam=15)
@@ -668,29 +675,43 @@ def montar(n, pasta_tmp):
           cor=TEXTO_2)
 
     # 17. recomendações
-    s = novo(escuro=True)
-    texto(s, 0.6, 0.38, 10, 0.3, 'O QUE FAZER COM ISSO', tam=12, cor=AZUL_CLARO, negrito=True)
-    texto(s, 0.6, 0.68, 12.1, 1.0, 'Cinco frentes de ação', tam=30, cor=BRANCO, negrito=True)
+    s = novo()
+    nm = n['nota_mes']
+    nov17 = nm.loc[pd.Period('2017-11', 'M'), 'atraso']
+    cabecalho(s, 'O que fazer com isso', 'Cinco frentes de ação, cada uma com o número que mostra se deu certo', num)
     acoes = [
-        ('Entrega', 'Atraso é o que mais derruba a nota. Reforçar a operação nos picos e nas regiões mais distantes.'),
-        ('Recompra', f'Só {n["recompra"] * 100:.0f}% dos clientes voltam. Cupom e e-mail pós-entrega para a '
-                     'segunda compra.'),
-        ('Black Friday', 'Planejar estoque e logística com antecedência: é o maior mês do ano e um dos '
-                         'que mais atrasaram.'),
-        ('Parcelamento', 'Destacar parcelamento sem juros em categorias de ticket alto, como relógios e móveis.'),
-        ('Mídia', 'Dias úteis das 10h às 22h. No fim de semana, focar em presentes e casa.'),
+        ('Entrega', f'Atrasados, {nota1[True] * 100:.0f}% dos pedidos levam nota 1 (no prazo, {nota1[False] * 100:.0f}%)',
+         'Reforçar a operação nos meses de pico e nos estados com mais atraso',
+         '% de pedidos atrasados, por mês e por estado'),
+        ('Recompra', f'{n["recompra"] * 100:.0f}% dos clientes compraram mais de uma vez em 20 meses',
+         'E-mail pós-entrega e cupom para a segunda compra',
+         '% de clientes com segundo pedido em até 90 dias'),
+        ('Black Friday', f'Maior mês da série e um dos que mais atrasaram ({nov17 * 100:.0f}% dos pedidos)',
+         'Fechar estoque e transportadoras antes de novembro',
+         'atraso em novembro contra a média do ano'),
+        ('Parcelamento', f'Em 10x a compra média é {br(parc["compra"].iloc[-1] / parc["compra"].iloc[0])}x a compra '
+                         'à vista',
+         'Destacar o parcelamento sem juros nas categorias de ticket alto',
+         'ticket médio dessas categorias'),
+        ('Mídia', 'Pedidos se concentram de segunda a quarta, das 10h às 22h',
+         'Verba nesses horários; no fim de semana, presentes e casa',
+         'receita por real investido, por dia e hora'),
     ]
-    larg, gap = 2.26, 0.2
-    for i, (tit, desc) in enumerate(acoes):
-        x = 0.6 + i * (larg + gap)
-        forma = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.1), Inches(larg), Inches(3.3))
-        forma.adjustments[0] = 0.06
-        forma.fill.solid()
-        forma.fill.fore_color.rgb = RGBColor(0x1F, 0x33, 0x55)
-        forma.line.fill.background()
-        texto(s, x + 0.25, 2.35, larg - 0.5, 0.4, f'0{i + 1}', tam=26, cor=AZUL_CLARO, negrito=True)
-        texto(s, x + 0.25, 3.0, larg - 0.5, 0.4, tit, tam=18, cor=BRANCO, negrito=True)
-        texto(s, x + 0.25, 3.55, larg - 0.5, 2.3, desc, tam=14, cor=RGBColor(0xDD, 0xE6, 0xF3))
+    colunas = [(0.6, 1.9, 'Frente'), (2.6, 3.9, 'O que os dados mostram'), (6.7, 3.3, 'O que fazer'),
+               (10.2, 2.5, 'Como medir')]
+    topo, alt = 2.0, 0.86
+    for x, w, nome in colunas:
+        texto(s, x, topo, w, 0.3, nome, tam=13, cor=TEXTO_2, negrito=True)
+    for i, linha in enumerate(acoes):
+        y = topo + 0.42 + i * alt
+        fio(s, 0.6, y, 12.1, 0.01, CINZA)
+        for (x, w, _), valor, j in zip(colunas, linha, range(4)):
+            texto(s, x, y + 0.14, w - 0.2, alt - 0.2, valor, tam=16 if j == 0 else 14, negrito=j == 0,
+                  cor=TEXTO if j < 3 else TEXTO_2)
+    fio(s, 0.6, topo + 0.42 + 5 * alt, 12.1, 0.01, CINZA)
+    s.notes_slide.notes_text_frame.text = (
+        'Entrega e recompra são as duas que mais mexem no resultado: uma protege a nota, a outra é onde está o '
+        'crescimento que ainda não aconteceu.')
 
 
     # 18 a 23. o setor na bolsa (cenas 6 a 8)
@@ -700,7 +721,7 @@ def montar(n, pasta_tmp):
         return s
 
     def cabecalho_mercado(s, secao, titulo=None):
-        texto(s, 0.6, 0.38, 10, 0.3, secao.upper(), tam=12, cor=M_OURO, negrito=True, nome='secao')
+        texto(s, 0.6, 0.4, 10, 0.3, secao, tam=13, cor=M_TEXTO_2, nome='secao')
         if titulo:
             texto(s, 0.6, 0.68, 12.1, 1.2, titulo, tam=28, cor=M_TEXTO, negrito=True, nome='titulo')
         texto(s, 0.6, 7.0, 9, 0.25, 'Fonte: B3 (COTAHIST), Yahoo Finance e Banco Central (SGS)', tam=10,
@@ -708,15 +729,7 @@ def montar(n, pasta_tmp):
         texto(s, 12.0, 7.0, 0.73, 0.25, str(num), tam=10, cor=M_TEXTO_2, alinhar=PP_ALIGN.RIGHT, nome='numero')
 
     def card_escuro(s, x, y, w, h, numero, legenda, cor_num, tam_num=40):
-        forma = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-        forma.adjustments[0] = 0.08
-        forma.fill.solid()
-        forma.fill.fore_color.rgb = M_PAINEL
-        forma.line.color.rgb = RGBColor(0x26, 0x2D, 0x38)
-        forma.shadow.inherit = False
-        topo = y + 0.25
-        texto(s, x + 0.3, topo, w - 0.6, tam_num / 72 + 0.1, numero, tam=tam_num, cor=cor_num, negrito=True)
-        texto(s, x + 0.3, topo + tam_num / 72 + 0.25, w - 0.6, h - tam_num / 72 - 0.6, legenda, tam=14, cor=M_TEXTO_2)
+        card(s, x, y, w, h, numero, legenda, cor_num=cor_num, tam_num=tam_num, cor_legenda=M_TEXTO_2)
 
     def figura(s, nome, x=0.6, y=1.0, w=12.1, h=5.75):
         from PIL import Image
@@ -731,16 +744,12 @@ def montar(n, pasta_tmp):
 
     # abertura da parte de mercado
     s = novo_mercado()
-    texto(s, 0.8, 1.3, 11.5, 0.4, 'PARTE 2: O SETOR NA BOLSA', tam=14, cor=M_OURO, negrito=True)
-    texto(s, 0.8, 1.8, 11.5, 1.4, 'E-commerce, ações e risco na B3', tam=40, cor=M_TEXTO, negrito=True)
-    texto(s, 0.8, 2.75, 11.5, 0.8, 'Dados oficiais da B3, preços do Yahoo Finance e CDI do Banco Central, de 2012 a '
-                                  'novembro de 2026', tam=18, cor=M_TEXTO_2)
-    for i, (numero, legenda, cor) in enumerate([
-        (f'{br(mk["mglu_mult"])}x', f'MGLU3 de jan/2017 a ago/2018, contra {br(mk["olist_mult"])}x da receita da Olist', M_ALTA),
-        (pct_br(mk['mglu_pico']), 'é quanto a MGLU3 estava abaixo do pico em novembro de 2026', M_BAIXA),
-        (pct_br(mk['bova_aa'], 1), f'ao ano do BOVA11 de 2014 a 2026, contra {pct_br(mk["cdi_aa"], 1)} do CDI', M_OURO),
-    ]):
-        card_escuro(s, 0.8 + i * 3.95, 4.0, 3.65, 2.4, numero, legenda, cor)
+    texto(s, 0.8, 1.9, 11.5, 0.4, 'Parte 2: o setor na bolsa', tam=16, cor=M_OURO)
+    texto(s, 0.8, 2.4, 11.5, 2.2, f'A Magazine Luiza subiu junto com a Olist ({br(mk["mglu_mult"])}x contra '
+                                  f'{br(mk["olist_mult"])}x); em novembro de 2026 estava {pct_br(-mk["mglu_pico"])} abaixo do pico',
+          tam=40, cor=M_TEXTO, negrito=True)
+    texto(s, 0.8, 4.75, 11.5, 0.8, 'Ações de e-commerce, uma estratégia de trading com machine learning e 64 ações '
+                                  'da B3, de 2012 a novembro de 2026', tam=18, cor=M_TEXTO_2)
     s.notes_slide.notes_text_frame.text = (
         'A segunda parte olha o mesmo setor pelo mercado financeiro: as ações de e-commerce, uma estratégia de '
         'trading com machine learning e um estudo de renda variável com 64 ações da B3.')
@@ -762,7 +771,7 @@ def montar(n, pasta_tmp):
                    ['XGBoost, sinal de compra', 'Repetir o sinal de ontem', 'Melhor modelo, direção em 5 pregões',
                     'Chute fixo, direção em 5 pregões'],
                    [mk['xgb'], mk['persistencia'], mk['direcao_modelo'], mk['direcao_chute']],
-                   [M_CIANO, M_TEXTO, M_CIANO, M_NEUTRO], '0%', maximo=1.1, cor_texto=M_TEXTO, tam_rotulo=14)
+                   [M_CIANO, M_TEXTO_2, M_CIANO, M_TEXTO_2], '0%', maximo=1.1, cor_texto=M_TEXTO, tam_rotulo=14)
     texto(s, 9.4, 2.2, 3.3, 4.2, [
         [('O alvo do notebook original é feito com as mesmas médias móveis que entram no modelo.', {'tam': 15, 'cor': M_TEXTO_2})],
         [('Quando o alvo vira o futuro de verdade, o melhor modelo fica 2,4 pontos acima de um chute fixo, '
@@ -785,14 +794,13 @@ def montar(n, pasta_tmp):
     cabecalho_mercado(s, 'Cena 8, renda variável na B3',
                       'Todas as regras de carteira bateram o BOVA11; a mínima variância caiu menos')
     sh = mk['sharpe']
-    cores_sh = {'Máximo Sharpe': M_ROSA, 'Momento': M_OURO, 'Mínima variância': M_ALTA, 'Igual peso': M_CIANO,
-                'Inverso da volatilidade': M_ROXO, 'BOVA11': M_TEXTO}
-    grafico_barras(s, 0.5, 2.0, 8.0, 4.6, list(sh), list(sh.values()), [cores_sh[k] for k in sh], '0.00',
+    cores_sh = [M_ALTA if k == 'Mínima variância' else M_TEXTO_2 if k == 'BOVA11' else M_CIANO for k in sh]
+    grafico_barras(s, 0.5, 2.0, 8.0, 4.6, list(sh), list(sh.values()), cores_sh, '0.00',
                    maximo=0.65, cor_texto=M_TEXTO, tam_rotulo=14)
     texto(s, 0.6, 6.65, 8, 0.25, 'Sharpe sobre o CDI, jan/2014 a nov/2026, rebalanceamento mensal com custos',
           tam=11, cor=M_TEXTO_2)
     card_escuro(s, 9.0, 2.1, 3.75, 2.1, pct_br(mk['minvar_dd']),
-                f'queda máxima da mínima variância, contra {pct_br(mk["bova_dd"])} do BOVA11', M_ALTA, tam_num=34)
+                f'queda máxima da mínima variância; o BOVA11 chegou a cair {pct_br(-mk["bova_dd"])}', M_ALTA, tam_num=34)
     card_escuro(s, 9.0, 4.45, 3.75, 2.1, pct_br(mk['bova_aa'], 1),
                 f'ao ano do BOVA11, menos de um ponto acima do CDI ({pct_br(mk["cdi_aa"], 1)})', M_OURO, tam_num=34)
     s.notes_slide.notes_text_frame.text = (
