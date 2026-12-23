@@ -19,12 +19,13 @@ const slide = document.getElementById('slide');
 const contador = document.getElementById('contador');
 const miniaturas = document.getElementById('miniaturas');
 
+const t = window.i18n.t;
 const caminho = n => `apresentacao/slides/slide-${String(n).padStart(2, '0')}.png`;
 
 for (let n = 1; n <= TOTAL; n++) {
   const m = document.createElement('img');
   m.src = caminho(n);
-  m.alt = `Slide ${n}`;
+  m.alt = t('slides.miniatura', { n });
   m.loading = 'lazy';
   m.addEventListener('click', () => mostrar(n));
   miniaturas.appendChild(m);
@@ -33,7 +34,7 @@ for (let n = 1; n <= TOTAL; n++) {
 function mostrar(n) {
   atual = Math.min(Math.max(n, 1), TOTAL);
   slide.src = caminho(atual);
-  slide.alt = `Slide ${atual} de ${TOTAL}`;
+  slide.alt = t('slides.atual', { n: atual, total: TOTAL });
   contador.textContent = `${atual} / ${TOTAL}`;
   miniaturas.querySelectorAll('img').forEach((m, i) => m.classList.toggle('ativa', i + 1 === atual));
 }
@@ -48,6 +49,10 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mostrar(atual - 1);
 });
 mostrar(1);
+window.i18n.aoMudar(() => {
+  miniaturas.querySelectorAll('img').forEach((m, i) => { m.alt = t('slides.miniatura', { n: i + 1 }); });
+  mostrar(atual);
+});
 
 // destaca no menu a seção visível
 const itens = [...document.querySelectorAll('.menu a.item')];

@@ -91,6 +91,8 @@ Os notebooks também podem ser abertos um a um no Jupyter, a partir da pasta `no
 
 `apresentacao/exportar.ps1` exporta o PDF e as imagens dos slides usadas no site (precisa do PowerPoint no Windows). Para ver o site localmente, abra `index.html` no navegador. No GitHub Pages, publique a partir da branch `main`, pasta raiz.
 
+O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/` confere as duas versões (os gráficos e os slides continuam em português).
+
 ## Dados
 
 ### Olist (cenas 1 a 5)
