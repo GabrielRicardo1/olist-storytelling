@@ -1,20 +1,20 @@
-"""Leitura e preparação dos dados do Olist usados nos notebooks.
+"""Loading and preparation of the Olist data used in the notebooks.
 
-O dataset1.csv tem uma linha por combinação de pedido, item e pagamento (ver cena 1).
-As funções abaixo montam tabelas sem repetição: uma linha por pedido ou uma linha por item.
+dataset1.csv has one row per combination of order, item and payment (see scene 1).
+The functions below build tables without that duplication: one row per order or one row per item.
 """
 from pathlib import Path
 
 import pandas as pd
 
-DADOS = Path('../dados')
+DATA_DIR = Path('../data')
 
-DATAS = ['order_purchase_timestamp', 'order_approved_at', 'order_delivered_carrier_date',
-         'order_delivered_customer_date', 'order_estimated_delivery_date']
+DATE_COLUMNS = ['order_purchase_timestamp', 'order_approved_at', 'order_delivered_carrier_date',
+                'order_delivered_customer_date', 'order_estimated_delivery_date']
 
-INICIO, FIM = pd.Period('2017-01', 'M'), pd.Period('2018-08', 'M')
+START, END = pd.Period('2017-01', 'M'), pd.Period('2018-08', 'M')
 
-NOMES_PAGAMENTO = {
+PAYMENT_NAMES = {
     'credit_card': 'Cartão de crédito', 'Credit Card': 'Cartão de crédito',
     'boleto': 'Boleto', 'Boleto': 'Boleto',
     'voucher': 'Voucher', 'Voucher': 'Voucher',
@@ -22,7 +22,7 @@ NOMES_PAGAMENTO = {
     'not_defined': 'Não definido',
 }
 
-_ACENTOS = {
+_ACCENTS = {
     'Saude': 'Saúde', 'Relogios': 'Relógios', 'Moveis': 'Móveis', 'Decoracao': 'Decoração',
     'Informatica': 'Informática', 'Acessorios': 'Acessórios', 'Domesticas': 'Domésticas',
     'Eletronicos': 'Eletrônicos', 'Eletrodomesticos': 'Eletrodomésticos', 'Eletroportateis': 'Eletroportáteis',
@@ -38,7 +38,7 @@ _ACENTOS = {
     'Taubate': 'Taubaté', 'Sumare': 'Sumaré', 'Marilia': 'Marília', 'Maringa': 'Maringá',
 }
 
-_CATEGORIAS = {
+_CATEGORIES = {
     'Cama Mesa Banho': 'Cama, mesa e banho',
     'Beleza Saude': 'Beleza e saúde',
     'Esporte Lazer': 'Esporte e lazer',
@@ -84,59 +84,62 @@ _CATEGORIAS = {
 }
 
 
-def _acentuar(texto):
-    return ' '.join(_ACENTOS.get(p, p) for p in texto.split())
+def _add_accents(text):
+    return ' '.join(_ACCENTS.get(w, w) for w in text.split())
 
 
-def nome_categoria(cat):
+def category_name(cat):
     if pd.isna(cat):
         return 'Sem categoria'
-    if cat in _CATEGORIAS:
-        return _CATEGORIAS[cat]
-    nome = _acentuar(cat)
-    return nome[0] + nome[1:].lower()
+    if cat in _CATEGORIES:
+        return _CATEGORIES[cat]
+    name = _add_accents(cat)
+    return name[0] + name[1:].lower()
 
 
-def nome_cidade(cidade, uf=None):
-    palavras = _acentuar(cidade).split()
-    menores = {'De', 'Do', 'Dos', 'Da', 'Das', 'E'}
-    nome = ' '.join(p.lower() if i > 0 and p in menores else p for i, p in enumerate(palavras))
-    return f'{nome} ({uf})' if uf else nome
+def city_name(city, state=None):
+    words = _add_accents(city).split()
+    minor = {'De', 'Do', 'Dos', 'Da', 'Das', 'E'}
+    name = ' '.join(w.lower() if i > 0 and w in minor else w for i, w in enumerate(words))
+    return f'{name} ({state})' if state else name
 
 
-def carregar():
-    df = pd.read_csv(DADOS / 'dataset1.csv', parse_dates=DATAS)
+def load():
+    df = pd.read_csv(DATA_DIR / 'dataset1.csv', parse_dates=DATE_COLUMNS)
     return df[~df['order_status'].isin(['canceled', 'unavailable'])]
 
 
-def tabela_pedidos(df):
-    """Uma linha por pedido, com receita sem repetição e prazos em dias."""
-    receita = (df.drop_duplicates(['order_id', 'payment_sequential'])
+def orders_table(df):
+    """One row per order, with deduplicated revenue and lead times in days.
+
+    Column names stay in Portuguese because the notebooks use them as they are.
+    """
+    revenue = (df.drop_duplicates(['order_id', 'payment_sequential'])
                .groupby('order_id')['payment_value'].sum().rename('receita'))
-    cols = DATAS + ['order_status', 'customer_unique_id', 'customer_city', 'customer_state']
-    ped = df.drop_duplicates('order_id').set_index('order_id')[cols].join(receita)
+    cols = DATE_COLUMNS + ['order_status', 'customer_unique_id', 'customer_city', 'customer_state']
+    orders = df.drop_duplicates('order_id').set_index('order_id')[cols].join(revenue)
 
-    compra = ped['order_purchase_timestamp']
-    dia = pd.Timedelta(days=1)
-    ped['mes'] = compra.dt.to_period('M')
-    ped['dias_entrega'] = (ped['order_delivered_customer_date'] - compra) / dia
-    ped['dias_estimados'] = (ped['order_estimated_delivery_date'] - compra) / dia
-    ped['folga'] = (ped['order_estimated_delivery_date'] - ped['order_delivered_customer_date']) / dia
-    ped['cidade'] = [nome_cidade(c, uf) for c, uf in zip(ped['customer_city'], ped['customer_state'])]
-    return ped
+    purchase = orders['order_purchase_timestamp']
+    day = pd.Timedelta(days=1)
+    orders['mes'] = purchase.dt.to_period('M')
+    orders['dias_entrega'] = (orders['order_delivered_customer_date'] - purchase) / day
+    orders['dias_estimados'] = (orders['order_estimated_delivery_date'] - purchase) / day
+    orders['folga'] = (orders['order_estimated_delivery_date'] - orders['order_delivered_customer_date']) / day
+    orders['cidade'] = [city_name(c, st) for c, st in zip(orders['customer_city'], orders['customer_state'])]
+    return orders
 
 
-def tabela_itens(df):
-    """Uma linha por item vendido, com receita do item (preço + frete)."""
-    itens = df.drop_duplicates(['order_id', 'order_item_id']).copy()
-    itens['categoria'] = itens['product_category_name'].map(nome_categoria)
-    itens['receita'] = itens['price'] + itens['freight_value']
-    itens['mes'] = itens['order_purchase_timestamp'].dt.to_period('M')
-    return itens[['order_id', 'order_item_id', 'categoria', 'price', 'freight_value', 'receita',
+def items_table(df):
+    """One row per item sold, with the item revenue (price + freight)."""
+    items = df.drop_duplicates(['order_id', 'order_item_id']).copy()
+    items['categoria'] = items['product_category_name'].map(category_name)
+    items['receita'] = items['price'] + items['freight_value']
+    items['mes'] = items['order_purchase_timestamp'].dt.to_period('M')
+    return items[['order_id', 'order_item_id', 'categoria', 'price', 'freight_value', 'receita',
                   'order_purchase_timestamp', 'mes']]
 
 
-def carregar_pagamentos():
-    pag = pd.read_csv(DADOS / 'dataset2.csv')
-    pag['meio'] = pag['payment_type'].map(NOMES_PAGAMENTO)
-    return pag
+def load_payments():
+    payments = pd.read_csv(DATA_DIR / 'dataset2.csv')
+    payments['meio'] = payments['payment_type'].map(PAYMENT_NAMES)
+    return payments

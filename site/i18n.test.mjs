@@ -1,5 +1,5 @@
-// Checagem do i18n do site: node --test site/
-// Paridade de chaves, valores vazios, chaves do HTML e do JS, texto visível sem chave e números iguais nos dois idiomas.
+// i18n checks for the site: node --test site/
+// Key parity, empty values, keys used in the HTML and JS, visible text without a key and matching numbers in both languages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,202 +8,202 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const CONFIG = {
-  // caminhos relativos a esta pasta
-  dicionarios: ['i18n/pt-BR.js', 'i18n/en.js'],
-  paginas: ['../index.html'],
+  // paths relative to this folder
+  dictionaries: ['i18n/pt-BR.js', 'i18n/en.js'],
+  pages: ['../index.html'],
   scripts: ['site.js'],
-  chavesDinamicas: [],
-  // textos que não se traduzem: nomes dos idiomas no seletor
-  permitidos: ['PT-BR', 'EN', 'Português (Brasil)', 'English'],
-  // chaves em que o inglês escreve horas ou datas de outro jeito (22h -> 10 p.m., 26/10/2026 -> October 26, 2026)
-  numerosDiferentes: ['vendas.achado.5', 'satisfacao.achado.4', 'renda-variavel.achado.3'],
+  dynamicKeys: [],
+  // texts that are not translated: language names in the switch
+  allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English'],
+  // keys where English writes times or dates differently (22h -> 10 p.m., 26/10/2026 -> October 26, 2026)
+  differentNumbers: ['vendas.achado.5', 'satisfacao.achado.4', 'renda-variavel.achado.3'],
 };
 
-// ---- leitor de HTML mínimo, sem dependências
-// textos e o trecho bruto de cada elemento (para comparar com data-i18n-html).
-const VAZIOS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', '#39': "'" };
+// ---- minimal HTML reader, no dependencies
+// texts and the raw markup of each element (to compare with data-i18n-html).
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', '#39': "'" };
 
-const decodificar = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (m, e) => {
+const decode = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (m, e) => {
   if (e[0] === '#') return String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
-  return ENTIDADES[e] ?? m;
+  return ENTITIES[e] ?? m;
 });
-const normalizar = (s) => s.replace(/\s+/g, ' ').trim();
+const normalize = (s) => s.replace(/\s+/g, ' ').trim();
 
-function lerAtributos(fonte) {
+function readAttributes(source) {
   const attrs = {};
-  for (const m of fonte.matchAll(/([^\s=\/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
-    attrs[m[1].toLowerCase()] = decodificar(m[2] ?? m[3] ?? m[4] ?? '');
+  for (const m of source.matchAll(/([^\s=\/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+    attrs[m[1].toLowerCase()] = decode(m[2] ?? m[3] ?? m[4] ?? '');
   }
   return attrs;
 }
 
-function analisar(html) {
-  const raiz = { tag: '#raiz', attrs: {}, filhos: [], pai: null };
+function parse(html) {
+  const root = { tag: '#root', attrs: {}, children: [], parent: null };
   const scripts = [];
-  let atual = raiz;
+  let current = root;
   const re = /<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<(script|style)\b([^>]*)>([\s\S]*?)<\/\1\s*>|<\/([a-zA-Z][a-zA-Z0-9-]*)\s*>|<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s=>\/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)|(<)/gi;
   let m;
   while ((m = re.exec(html))) {
     if (m[1]) {
-      const el = { tag: m[1].toLowerCase(), attrs: lerAtributos(m[2]), filhos: [], pai: atual, bruto: m[3] };
-      atual.filhos.push(el);
+      const el = { tag: m[1].toLowerCase(), attrs: readAttributes(m[2]), children: [], parent: current, raw: m[3] };
+      current.children.push(el);
       if (el.tag === 'script') scripts.push(el);
     } else if (m[4]) {
       const tag = m[4].toLowerCase();
-      let n = atual;
-      while (n && n.tag !== tag) n = n.pai;
-      if (n) { n.fim = m.index; n.bruto = html.slice(n.inicio, n.fim); atual = n.pai; }
+      let n = current;
+      while (n && n.tag !== tag) n = n.parent;
+      if (n) { n.end = m.index; n.raw = html.slice(n.start, n.end); current = n.parent; }
     } else if (m[5]) {
-      const el = { tag: m[5].toLowerCase(), attrs: lerAtributos(m[6]), filhos: [], pai: atual, inicio: re.lastIndex };
-      atual.filhos.push(el);
-      if (!VAZIOS.has(el.tag) && !m[7]) atual = el;
+      const el = { tag: m[5].toLowerCase(), attrs: readAttributes(m[6]), children: [], parent: current, start: re.lastIndex };
+      current.children.push(el);
+      if (!VOID.has(el.tag) && !m[7]) current = el;
     } else if (m[8] || m[9]) {
-      atual.filhos.push({ texto: decodificar(m[8] || m[9]), pai: atual });
+      current.children.push({ text: decode(m[8] || m[9]), parent: current });
     }
   }
-  return { raiz, scripts };
+  return { root, scripts };
 }
 
-function* percorrer(no) {
-  for (const f of no.filhos || []) { yield f; if (f.filhos) yield* percorrer(f); }
+function* walk(node) {
+  for (const c of node.children || []) { yield c; if (c.children) yield* walk(c); }
 }
 
-const textoDe = (el) => normalizar([...percorrer(el)].filter((n) => 'texto' in n).map((n) => n.texto).join(''));
+const textOf = (el) => normalize([...walk(el)].filter((n) => 'text' in n).map((n) => n.text).join(''));
 
-// "alt:chave; aria-label:outra" -> [["alt","chave"], ["aria-label","outra"]]
-const paresAttr = (v) => v.split(';').map((p) => p.trim()).filter(Boolean).map((p) => p.split(':').map((x) => x.trim()));
+// "alt:key; aria-label:other" -> [["alt","key"], ["aria-label","other"]]
+const attrPairs = (v) => v.split(';').map((p) => p.trim()).filter(Boolean).map((p) => p.split(':').map((x) => x.trim()));
 
-// Números de um texto, com milhar e decimal de cada idioma e "mil"/"milhões" multiplicados.
-function numeros(texto, idioma) {
-  const escala = { mil: 1e3, thousand: 1e3, 'milhão': 1e6, 'milhões': 1e6, million: 1e6, 'bilhão': 1e9, 'bilhões': 1e9, billion: 1e9 };
-  const re = idioma === 'en'
+// Numbers in a text, with each language's thousands and decimal separators and "mil"/"milhões" multiplied out.
+function numbers(text, lang) {
+  const scale = { mil: 1e3, thousand: 1e3, 'milhão': 1e6, 'milhões': 1e6, million: 1e6, 'bilhão': 1e9, 'bilhões': 1e9, billion: 1e9 };
+  const re = lang === 'en'
     ? /(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s+(thousand|million|billion)\b)?/g
     : /(\d{1,3}(?:\.\d{3})+(?!\d)|\d+)([,.]\d+)?(?:\s+(mil|milhão|milhões|bilhão|bilhões)(?![a-zà-ú]))?/gi;
-  const saida = [];
-  // sem as tags (links com números na URL) e com "4.0" de versão lido como decimal nos dois idiomas
-  for (const m of texto.replace(/<[^>]+>/g, ' ').matchAll(re)) {
-    const inteiro = m[1].replace(idioma === 'en' ? /,/g : /\./g, '');
+  const out = [];
+  // without tags (links with numbers in the URL), and with a version like "4.0" read as a decimal in both languages
+  for (const m of text.replace(/<[^>]+>/g, ' ').matchAll(re)) {
+    const integer = m[1].replace(lang === 'en' ? /,/g : /\./g, '');
     const dec = m[2] ? '.' + m[2].slice(1) : '';
-    let v = parseFloat(inteiro + dec);
-    if (m[3]) v *= escala[m[3].toLowerCase()];
-    saida.push(Math.round(v * 1e6) / 1e6);
+    let v = parseFloat(integer + dec);
+    if (m[3]) v *= scale[m[3].toLowerCase()];
+    out.push(Math.round(v * 1e6) / 1e6);
   }
-  return saida.sort((a, b) => a - b);
+  return out.sort((a, b) => a - b);
 }
 
-// ---- testes
-const raiz = path.dirname(fileURLToPath(import.meta.url));
-const ler = (rel) => fs.readFileSync(path.join(raiz, rel), 'utf8');
+// ---- tests
+const here = path.dirname(fileURLToPath(import.meta.url));
+const read = (rel) => fs.readFileSync(path.join(here, rel), 'utf8');
 
-function carregarDicionarios() {
-  const janela = {};
-  for (const rel of CONFIG.dicionarios) vm.runInNewContext(ler(rel), { window: janela }, { filename: rel });
-  return janela.I18N;
+function loadDictionaries() {
+  const win = {};
+  for (const rel of CONFIG.dictionaries) vm.runInNewContext(read(rel), { window: win }, { filename: rel });
+  return win.I18N;
 }
 
-const DIC = carregarDicionarios();
-const PT = DIC['pt-BR'];
-const EN = DIC.en;
-const paginas = CONFIG.paginas.map((rel) => ({ rel, ...analisar(ler(rel)) }));
+const DICT = loadDictionaries();
+const PT = DICT['pt-BR'];
+const EN = DICT.en;
+const pages = CONFIG.pages.map((rel) => ({ rel, ...parse(read(rel)) }));
 
-function chavesDoHtml() {
-  const usos = [];
-  for (const { rel, raiz: r } of paginas) {
-    for (const el of percorrer(r)) {
+function htmlKeys() {
+  const uses = [];
+  for (const { rel, root: r } of pages) {
+    for (const el of walk(r)) {
       if (!el.attrs) continue;
-      if (el.attrs['data-i18n']) usos.push({ rel, chave: el.attrs['data-i18n'], valor: textoDe(el) });
-      if (el.attrs['data-i18n-html']) usos.push({ rel, chave: el.attrs['data-i18n-html'], valor: normalizar(el.bruto) });
+      if (el.attrs['data-i18n']) uses.push({ rel, key: el.attrs['data-i18n'], value: textOf(el) });
+      if (el.attrs['data-i18n-html']) uses.push({ rel, key: el.attrs['data-i18n-html'], value: normalize(el.raw) });
       if (el.attrs['data-i18n-attr']) {
-        for (const [a, chave] of paresAttr(el.attrs['data-i18n-attr'])) usos.push({ rel, chave, valor: el.attrs[a] ?? '' });
+        for (const [a, key] of attrPairs(el.attrs['data-i18n-attr'])) uses.push({ rel, key, value: el.attrs[a] ?? '' });
       }
     }
   }
-  return usos;
+  return uses;
 }
 
-function chavesDoJs() {
-  const fontes = [...CONFIG.scripts.map(ler), ...paginas.flatMap((p) => p.scripts.map((s) => s.bruto))];
-  const chaves = new Set();
-  for (const f of fontes) for (const m of f.matchAll(/\bt\(\s*(['"`])([^'"`$]+)\1/g)) chaves.add(m[2]);
-  return chaves;
+function jsKeys() {
+  const sources = [...CONFIG.scripts.map(read), ...pages.flatMap((p) => p.scripts.map((s) => s.raw))];
+  const keys = new Set();
+  for (const f of sources) for (const m of f.matchAll(/\bt\(\s*(['"`])([^'"`$]+)\1/g)) keys.add(m[2]);
+  return keys;
 }
 
-test('os dois dicionários têm as mesmas chaves', () => {
+test('both dictionaries have the same keys', () => {
   const pt = Object.keys(PT), en = Object.keys(EN);
-  assert.deepEqual(pt.filter((k) => !(k in EN)), [], 'faltam em en');
-  assert.deepEqual(en.filter((k) => !(k in PT)), [], 'faltam em pt-BR');
+  assert.deepEqual(pt.filter((k) => !(k in EN)), [], 'missing in en');
+  assert.deepEqual(en.filter((k) => !(k in PT)), [], 'missing in pt-BR');
 });
 
-test('nenhum valor vazio', () => {
-  for (const [nome, d] of Object.entries(DIC)) {
-    for (const [k, v] of Object.entries(d)) assert.ok(typeof v === 'string' && v.trim(), `${nome}: ${k} vazio`);
+test('no empty values', () => {
+  for (const [name, d] of Object.entries(DICT)) {
+    for (const [k, v] of Object.entries(d)) assert.ok(typeof v === 'string' && v.trim(), `${name}: ${k} is empty`);
   }
 });
 
-test('variáveis {x} iguais nos dois idiomas', () => {
+test('{x} variables match in both languages', () => {
   const vars = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
   for (const k of Object.keys(PT)) assert.equal(vars(EN[k] ?? ''), vars(PT[k]), k);
 });
 
-test('toda chave usada no HTML existe nos dois dicionários e o HTML é igual ao pt-BR', () => {
-  for (const { rel, chave, valor } of chavesDoHtml()) {
-    assert.ok(chave in PT, `${rel}: ${chave} não está em pt-BR`);
-    assert.ok(chave in EN, `${rel}: ${chave} não está em en`);
-    assert.equal(normalizar(valor), PT[chave], `${rel}: texto do HTML difere de pt-BR em ${chave}`);
+test('every key used in the HTML exists in both dictionaries and the HTML matches pt-BR', () => {
+  for (const { rel, key, value } of htmlKeys()) {
+    assert.ok(key in PT, `${rel}: ${key} is not in pt-BR`);
+    assert.ok(key in EN, `${rel}: ${key} is not in en`);
+    assert.equal(normalize(value), PT[key], `${rel}: HTML text differs from pt-BR in ${key}`);
   }
 });
 
-test('toda chave usada no JS existe nos dois dicionários', () => {
-  for (const chave of chavesDoJs()) {
-    assert.ok(chave in PT && chave in EN, `${chave} usada no JS e ausente de um dicionário`);
+test('every key used in the JS exists in both dictionaries', () => {
+  for (const key of jsKeys()) {
+    assert.ok(key in PT && key in EN, `${key} is used in the JS and missing from a dictionary`);
   }
 });
 
-test('nenhuma chave sobrando nos dicionários', () => {
-  const usadas = new Set([...chavesDoHtml().map((u) => u.chave), ...chavesDoJs()]);
-  const sobra = Object.keys(PT).filter((k) => !usadas.has(k) && !CONFIG.chavesDinamicas.some((p) => k.startsWith(p)));
-  assert.deepEqual(sobra, []);
+test('no unused keys in the dictionaries', () => {
+  const used = new Set([...htmlKeys().map((u) => u.key), ...jsKeys()]);
+  const unused = Object.keys(PT).filter((k) => !used.has(k) && !CONFIG.dynamicKeys.some((p) => k.startsWith(p)));
+  assert.deepEqual(unused, []);
 });
 
-test('nenhum texto visível do HTML fora dos dicionários', () => {
-  const soltos = [];
-  const ignorado = (s) => CONFIG.permitidos.includes(s) || /^[\d\s.,:;%/×x+\-–()|]*$/.test(s);
-  for (const { rel, raiz: r } of paginas) {
-    for (const no of percorrer(r)) {
-      if ('texto' in no) {
-        const s = normalizar(no.texto);
-        if (!s || ignorado(s)) continue;
-        let p = no.pai, coberto = false;
+test('no visible HTML text outside the dictionaries', () => {
+  const loose = [];
+  const ignored = (s) => CONFIG.allowed.includes(s) || /^[\d\s.,:;%/×x+\-–()|]*$/.test(s);
+  for (const { rel, root: r } of pages) {
+    for (const node of walk(r)) {
+      if ('text' in node) {
+        const s = normalize(node.text);
+        if (!s || ignored(s)) continue;
+        let p = node.parent, covered = false;
         while (p) {
-          if (['script', 'style'].includes(p.tag)) { coberto = true; break; }
-          if (p.attrs && (p.attrs['data-i18n'] || p.attrs['data-i18n-html'] || 'data-i18n-js' in p.attrs)) { coberto = true; break; }
-          p = p.pai;
+          if (['script', 'style'].includes(p.tag)) { covered = true; break; }
+          if (p.attrs && (p.attrs['data-i18n'] || p.attrs['data-i18n-html'] || 'data-i18n-js' in p.attrs)) { covered = true; break; }
+          p = p.parent;
         }
-        if (!coberto) soltos.push(`${rel}: "${s}"`);
-      } else if (no.attrs) {
-        const traduzidos = new Set(no.attrs['data-i18n-attr'] ? paresAttr(no.attrs['data-i18n-attr']).map(([a]) => a) : []);
+        if (!covered) loose.push(`${rel}: "${s}"`);
+      } else if (node.attrs) {
+        const translated = new Set(node.attrs['data-i18n-attr'] ? attrPairs(node.attrs['data-i18n-attr']).map(([a]) => a) : []);
         for (const a of ['alt', 'title', 'aria-label', 'placeholder']) {
-          const v = no.attrs[a];
-          if (v && !traduzidos.has(a) && !('data-i18n-js' in no.attrs) && !ignorado(v) && !CONFIG.permitidos.includes(v)) soltos.push(`${rel}: ${a}="${v}"`);
+          const v = node.attrs[a];
+          if (v && !translated.has(a) && !('data-i18n-js' in node.attrs) && !ignored(v) && !CONFIG.allowed.includes(v)) loose.push(`${rel}: ${a}="${v}"`);
         }
-        if (no.tag === 'meta' && no.attrs.name === 'description' && !traduzidos.has('content')) soltos.push(`${rel}: meta description`);
+        if (node.tag === 'meta' && node.attrs.name === 'description' && !translated.has('content')) loose.push(`${rel}: meta description`);
       }
     }
   }
-  assert.deepEqual(soltos, []);
+  assert.deepEqual(loose, []);
 });
 
-test('os números do texto em pt-BR aparecem iguais em en', () => {
+test('numbers in the pt-BR text appear unchanged in en', () => {
   for (const k of Object.keys(PT)) {
-    if (CONFIG.numerosDiferentes.includes(k)) continue;
-    assert.deepEqual(numeros(EN[k] ?? '', 'en'), numeros(PT[k], 'pt-BR'), `números diferentes em ${k}`);
+    if (CONFIG.differentNumbers.includes(k)) continue;
+    assert.deepEqual(numbers(EN[k] ?? '', 'en'), numbers(PT[k], 'pt-BR'), `different numbers in ${k}`);
   }
 });
 
-test('textos em inglês sem travessão nem emoji', () => {
+test('English texts without dashes or emoji', () => {
   for (const [k, v] of Object.entries(EN)) {
-    assert.ok(!/[\u2013\u2014]/.test(v), `travessão em ${k}`);
-    assert.ok(!/\p{Extended_Pictographic}/u.test(v), `emoji em ${k}`);
+    assert.ok(!/[\u2013\u2014]/.test(v), `dash in ${k}`);
+    assert.ok(!/\p{Extended_Pictographic}/u.test(v), `emoji in ${k}`);
   }
 });

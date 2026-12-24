@@ -1,4 +1,4 @@
-// Textos em português (padrão). As chaves são as mesmas de en.js.
+// Portuguese texts (default). Same keys as en.js.
 window.I18N = window.I18N || {};
 window.I18N['pt-BR'] = {
   "meta.titulo": "Olist: do pedido à bolsa | Gabriel Couto Ricardo",

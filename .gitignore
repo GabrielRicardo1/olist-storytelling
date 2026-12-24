@@ -1,6 +1,6 @@
-# dados (baixar do Kaggle e colocar em dados/)
-dados/*
-!dados/.gitkeep
+# data (download from Kaggle and place in data/)
+data/*
+!data/.gitkeep
 
 # python
 __pycache__/
@@ -8,8 +8,9 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
 
-# office e sistema
+# office and system files
 ~$*
 .DS_Store
 Thumbs.db

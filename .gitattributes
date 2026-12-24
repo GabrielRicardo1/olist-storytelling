@@ -1,8 +1,8 @@
-# fim de linha padronizado
+# normalized line endings
 * text=auto eol=lf
 *.ps1 text eol=crlf
 
-# binários
+# binaries
 *.png binary
 *.jpg binary
 *.pdf binary

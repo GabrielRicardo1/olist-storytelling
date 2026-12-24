@@ -1,67 +1,67 @@
-// ampliar gráficos ao clicar
-const ampliada = document.querySelector('.ampliada');
-const imgAmpliada = ampliada.querySelector('img');
+// zoom charts on click
+const zoomed = document.querySelector('.ampliada');
+const zoomedImg = zoomed.querySelector('img');
 
 document.querySelectorAll('figure img').forEach(img => {
   img.addEventListener('click', () => {
-    imgAmpliada.src = img.src;
-    imgAmpliada.alt = img.alt;
-    ampliada.classList.toggle('escura', !!img.closest('.mercado'));
-    ampliada.classList.add('aberta');
+    zoomedImg.src = img.src;
+    zoomedImg.alt = img.alt;
+    zoomed.classList.toggle('escura', !!img.closest('.mercado'));
+    zoomed.classList.add('aberta');
   });
 });
-ampliada.addEventListener('click', () => ampliada.classList.remove('aberta'));
+zoomed.addEventListener('click', () => zoomed.classList.remove('aberta'));
 
-// apresentação: setas, botões e miniaturas
+// deck: arrow keys, buttons and thumbnails
 const TOTAL = 24;
-let atual = 1;
+let current = 1;
 const slide = document.getElementById('slide');
-const contador = document.getElementById('contador');
-const miniaturas = document.getElementById('miniaturas');
+const counter = document.getElementById('contador');
+const thumbnails = document.getElementById('miniaturas');
 
 const t = window.i18n.t;
-const caminho = n => `apresentacao/slides/slide-${String(n).padStart(2, '0')}.png`;
+const slidePath = n => `presentation/slides/slide-${String(n).padStart(2, '0')}.png`;
 
 for (let n = 1; n <= TOTAL; n++) {
   const m = document.createElement('img');
-  m.src = caminho(n);
+  m.src = slidePath(n);
   m.alt = t('slides.miniatura', { n });
   m.loading = 'lazy';
-  m.addEventListener('click', () => mostrar(n));
-  miniaturas.appendChild(m);
+  m.addEventListener('click', () => show(n));
+  thumbnails.appendChild(m);
 }
 
-function mostrar(n) {
-  atual = Math.min(Math.max(n, 1), TOTAL);
-  slide.src = caminho(atual);
-  slide.alt = t('slides.atual', { n: atual, total: TOTAL });
-  contador.textContent = `${atual} / ${TOTAL}`;
-  miniaturas.querySelectorAll('img').forEach((m, i) => m.classList.toggle('ativa', i + 1 === atual));
+function show(n) {
+  current = Math.min(Math.max(n, 1), TOTAL);
+  slide.src = slidePath(current);
+  slide.alt = t('slides.atual', { n: current, total: TOTAL });
+  counter.textContent = `${current} / ${TOTAL}`;
+  thumbnails.querySelectorAll('img').forEach((m, i) => m.classList.toggle('ativa', i + 1 === current));
 }
 
-document.getElementById('anterior').addEventListener('click', () => mostrar(atual - 1));
-document.getElementById('proximo').addEventListener('click', () => mostrar(atual + 1));
+document.getElementById('anterior').addEventListener('click', () => show(current - 1));
+document.getElementById('proximo').addEventListener('click', () => show(current + 1));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') ampliada.classList.remove('aberta');
-  const noSlide = document.getElementById('apresentacao').getBoundingClientRect();
-  if (noSlide.top > window.innerHeight || noSlide.bottom < 0) return;
-  if (e.key === 'ArrowRight') mostrar(atual + 1);
-  if (e.key === 'ArrowLeft') mostrar(atual - 1);
+  if (e.key === 'Escape') zoomed.classList.remove('aberta');
+  const deck = document.getElementById('apresentacao').getBoundingClientRect();
+  if (deck.top > window.innerHeight || deck.bottom < 0) return;
+  if (e.key === 'ArrowRight') show(current + 1);
+  if (e.key === 'ArrowLeft') show(current - 1);
 });
-mostrar(1);
-window.i18n.aoMudar(() => {
-  miniaturas.querySelectorAll('img').forEach((m, i) => { m.alt = t('slides.miniatura', { n: i + 1 }); });
-  mostrar(atual);
+show(1);
+window.i18n.onChange(() => {
+  thumbnails.querySelectorAll('img').forEach((m, i) => { m.alt = t('slides.miniatura', { n: i + 1 }); });
+  show(current);
 });
 
-// destaca no menu a seção visível
-const itens = [...document.querySelectorAll('.menu a.item')];
-const secoes = itens.map(a => document.querySelector(a.getAttribute('href')));
-const observador = new IntersectionObserver(entradas => {
-  entradas.forEach(e => {
+// highlight the visible section in the menu
+const items = [...document.querySelectorAll('.menu a.item')];
+const sections = items.map(a => document.querySelector(a.getAttribute('href')));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
     if (e.isIntersecting) {
-      itens.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === `#${e.target.id}`));
+      items.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === `#${e.target.id}`));
     }
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
-secoes.forEach(s => s && observador.observe(s));
+sections.forEach(s => s && observer.observe(s));

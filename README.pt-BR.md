@@ -1,5 +1,9 @@
 # Olist: do pedido à bolsa
 
+[English](README.md) · **Português** · [Site no ar](https://gabrielricardo1.github.io/olist-storytelling/)
+
+[![tests](https://github.com/GabrielRicardo1/olist-storytelling/actions/workflows/tests.yml/badge.svg)](https://github.com/GabrielRicardo1/olist-storytelling/actions/workflows/tests.yml)
+
 Projeto de análise de dados em duas partes sobre o e-commerce brasileiro.
 
 1. **A operação.** Cerca de 97 mil pedidos do marketplace Olist, de janeiro de 2017 a agosto de 2018: vendas, entregas, pagamentos, satisfação e métricas de marketing, contados para a área de negócio.
@@ -13,21 +17,21 @@ São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação
 | | |
 |---|---|
 | **Site** | `index.html` na raiz, publicado pelo GitHub Pages |
-| **Apresentação** | [PDF](apresentacao/olist-storytelling.pdf) e [PowerPoint](apresentacao/olist-storytelling.pptx) |
+| **Apresentação** | [PDF](presentation/olist-storytelling.pdf) e [PowerPoint](presentation/olist-storytelling.pptx) |
 | **Notebooks** | [notebooks/](notebooks/), um por cena, cada um termina com as conclusões |
 | **Ferramentas** | Python: pandas, matplotlib, seaborn, scikit-learn, XGBoost, CatBoost, SHAP, scipy, yfinance e python-pptx |
 
-![Receita mensal](figuras/c1-5-linha-do-tempo.png)
+![Receita mensal](figures/c1-5-linha-do-tempo.png)
 
 ## Parte 1: a operação da Olist
 
 | Cena | Tema | Notebook |
 |---|---|---|
-| 1 | Evolução das vendas ao longo do tempo | [cena-1-evolucao-vendas.ipynb](notebooks/cena-1-evolucao-vendas.ipynb) |
-| 2 | Categorias, cidades e entregas | [cena-2-agrupamento-sumarizacao.ipynb](notebooks/cena-2-agrupamento-sumarizacao.ipynb) |
-| 3 | Pagamentos | [cena-3-pagamentos.ipynb](notebooks/cena-3-pagamentos.ipynb) |
-| 4 | Satisfação dos clientes | [cena-4-satisfacao.ipynb](notebooks/cena-4-satisfacao.ipynb) |
-| 5 | Métricas para o time de marketing | [cena-5-marketing.ipynb](notebooks/cena-5-marketing.ipynb) |
+| 1 | Evolução das vendas ao longo do tempo | [scene-1-sales-trend.ipynb](notebooks/scene-1-sales-trend.ipynb) |
+| 2 | Categorias, cidades e entregas | [scene-2-grouping-summary.ipynb](notebooks/scene-2-grouping-summary.ipynb) |
+| 3 | Pagamentos | [scene-3-payments.ipynb](notebooks/scene-3-payments.ipynb) |
+| 4 | Satisfação dos clientes | [scene-4-satisfaction.ipynb](notebooks/scene-4-satisfaction.ipynb) |
+| 5 | Métricas para o time de marketing | [scene-5-marketing.ipynb](notebooks/scene-5-marketing.ipynb) |
 
 - De janeiro a agosto, 2018 teve 2,4x os pedidos e a receita do mesmo período de 2017. O ticket médio ficou parado em R$ 161: o crescimento veio de clientes novos, e só 3% dos clientes compraram mais de uma vez.
 - Novembro de 2017 (Black Friday) foi o maior mês da série. Depois dele a receita se manteve perto de R$ 1 milhão por mês.
@@ -36,15 +40,15 @@ São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação
 - 77,5% dos clientes estão satisfeitos, acima da meta de 70%.
 - Cartão de crédito responde por 74% dos pagamentos, e 67% das compras no cartão são parceladas. Em 10x a compra média é 4,3x a compra à vista.
 
-![Atraso e nota](figuras/c4-1-atraso-nota.png)
+![Atraso e nota](figures/c4-1-atraso-nota.png)
 
 ## Parte 2: o setor na bolsa
 
 | Cena | Tema | Notebook |
 |---|---|---|
-| 6 | O e-commerce na bolsa: B3, EUA, juros e dólar | [cena-6-mercado.ipynb](notebooks/cena-6-mercado.ipynb) |
-| 7 | Estratégia de trading com machine learning e backtest | [cena-7-estrategia-trading.ipynb](notebooks/cena-7-estrategia-trading.ipynb) |
-| 8 | Renda variável na B3: risco, fatores, carteiras e VaR | [cena-8-renda-variavel.ipynb](notebooks/cena-8-renda-variavel.ipynb) |
+| 6 | O e-commerce na bolsa: B3, EUA, juros e dólar | [scene-6-stock-market.ipynb](notebooks/scene-6-stock-market.ipynb) |
+| 7 | Estratégia de trading com machine learning e backtest | [scene-7-trading-strategy.ipynb](notebooks/scene-7-trading-strategy.ipynb) |
+| 8 | Renda variável na B3: risco, fatores, carteiras e VaR | [scene-8-equities.ipynb](notebooks/scene-8-equities.ipynb) |
 
 ### Ações de e-commerce (cena 6)
 
@@ -60,7 +64,7 @@ Segue o roteiro do notebook [Building an Asset Trading Strategy](https://www.kag
 - Prevendo a direção do preço em 5 pregões, o melhor modelo fica dentro da margem de erro de um chute fixo.
 - No backtest de 2016 a 2026 com custos, seguir a tendência limitou a queda máxima da MGLU3 a 74%, contra 98% de ficar comprado. Em Mercado Livre, Amazon e S&P 500, ficar comprado foi melhor.
 
-![Backtest](figuras/c7-10-backtest.png)
+![Backtest](figures/c7-10-backtest.png)
 
 ### Renda variável na B3 (cena 8)
 
@@ -72,7 +76,7 @@ Segue o roteiro do notebook [Building an Asset Trading Strategy](https://www.kag
 - Com rebalanceamento mensal fora da amostra e custos, todas as regras de carteira bateram o BOVA11. A mínima variância teve a menor queda (-35% contra -47%) sem precisar prever retorno.
 - No backtest do VaR de 99%, só o método histórico passou no teste de Kupiec.
 
-![Carteiras](figuras/c8-8-carteiras.png)
+![Carteiras](figures/c8-8-carteiras.png)
 
 Nada aqui é recomendação de investimento.
 
@@ -83,13 +87,13 @@ python -m venv .venv
 .venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
 
-python reproduzir.py             # roda as 8 cenas em ordem e monta a apresentação
-python reproduzir.py 6 7 8       # só as cenas de mercado (não precisam do dataset da Olist)
+python reproduce.py              # roda as 8 cenas em ordem e monta a apresentação
+python reproduce.py 6 7 8        # só as cenas de mercado (não precisam do dataset da Olist)
 ```
 
-Os notebooks também podem ser abertos um a um no Jupyter, a partir da pasta `notebooks/`. Cada notebook salva seus gráficos em `figuras/`.
+Os notebooks também podem ser abertos um a um no Jupyter, a partir da pasta `notebooks/`. Cada notebook salva seus gráficos em `figures/`.
 
-`apresentacao/exportar.ps1` exporta o PDF e as imagens dos slides usadas no site (precisa do PowerPoint no Windows). Para ver o site localmente, abra `index.html` no navegador. No GitHub Pages, publique a partir da branch `main`, pasta raiz.
+`presentation/export.ps1` exporta o PDF e as imagens dos slides usadas no site (precisa do PowerPoint no Windows). Para ver o site localmente, abra `index.html` no navegador. No GitHub Pages, publique a partir da branch `main`, pasta raiz.
 
 O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/` confere as duas versões (os gráficos e os slides continuam em português).
 
@@ -97,7 +101,7 @@ O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e g
 
 ### Olist (cenas 1 a 5)
 
-`dataset1.csv` é uma versão já unificada do [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (licença CC BY-NC-SA 4.0), com pedidos, itens, pagamentos, avaliações, produtos e clientes na mesma tabela. `dataset2.csv` tem só os pagamentos, uma linha por pagamento. Os arquivos não estão no repositório (71 MB); para rodar, coloque os dois em `dados/`.
+`dataset1.csv` é uma versão já unificada do [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (licença CC BY-NC-SA 4.0), com pedidos, itens, pagamentos, avaliações, produtos e clientes na mesma tabela. `dataset2.csv` tem só os pagamentos, uma linha por pagamento. Os arquivos não estão no repositório (71 MB); para rodar, coloque os dois em `data/`.
 
 Cada linha do `dataset1.csv` é uma combinação de pedido, item e pagamento: são 116 mil linhas para 97 mil pedidos. Somar `payment_value` direto dá R$ 20,2 milhões, quando a receita real é R$ 15,6 milhões. Nos notebooks:
 
@@ -111,10 +115,10 @@ Esses cuidados mudam vários resultados em relação ao material do curso de ori
 
 ### Mercado (cenas 6 a 8)
 
-Baixados na primeira execução por `notebooks/mercado.py` e guardados em `dados/mercado/`:
+Baixados na primeira execução por `notebooks/market.py` e guardados em `data/market/`:
 
 - **B3:** arquivos anuais da série histórica oficial (COTAHIST), lidos no layout de posições fixas da B3. Preços sem ajuste por proventos ou desdobramentos.
-- **Yahoo Finance** (via `yfinance`): preços ajustados de 2012 a nov/2026. Nas cenas 6 e 7: MGLU3, BHIA3, AMER3, Ibovespa, Amazon, Mercado Livre, eBay, S&P 500 e bitcoin. Na cena 8: 64 ações da B3 em 10 setores e o BOVA11 (lista em `mercado.UNIVERSO_B3`).
+- **Yahoo Finance** (via `yfinance`): preços ajustados de 2012 a nov/2026. Nas cenas 6 e 7: MGLU3, BHIA3, AMER3, Ibovespa, Amazon, Mercado Livre, eBay, S&P 500 e bitcoin. Na cena 8: 64 ações da B3 em 10 setores e o BOVA11 (lista em `market.B3_UNIVERSE`).
 - **Banco Central** (API SGS): CDI diário (série 12) e dólar PTAX (série 1).
 
 Cuidados com esses dados, explicados nos notebooks:
@@ -128,23 +132,25 @@ Cuidados com esses dados, explicados nos notebooks:
 ```
 olist-storytelling/
 ├── index.html                  site com todos os gráficos
-├── reproduzir.py               roda os notebooks e monta a apresentação
+├── reproduce.py                roda os notebooks e monta a apresentação
 ├── requirements.txt
+├── requirements-ci.txt         só o que os testes usam
 ├── site/                       css e js do site
 ├── notebooks/
-│   ├── cena-1 ... cena-5       parte 1: operação da Olist
-│   ├── cena-6 ... cena-8       parte 2: mercado financeiro
-│   ├── preparo.py              leitura dos dados da Olist e tabelas sem repetição
-│   ├── estilo.py               cores e funções de gráfico da parte 1
-│   ├── mercado.py              coleta de dados da B3, Yahoo Finance e Banco Central, métricas de carteira
-│   └── estilo_mercado.py       tema escuro dos gráficos de mercado
-├── figuras/                    gráficos exportados pelos notebooks (c1-* a c8-*)
-├── apresentacao/
-│   ├── gerar_slides.py         monta o .pptx a partir dos dados
-│   ├── exportar.ps1            exporta PDF e imagens dos slides (precisa do PowerPoint)
+│   ├── scene-1 ... scene-5     parte 1: operação da Olist
+│   ├── scene-6 ... scene-8     parte 2: mercado financeiro
+│   ├── prep.py                 leitura dos dados da Olist e tabelas sem repetição
+│   ├── style.py                cores e funções de gráfico da parte 1
+│   ├── market.py               coleta de dados da B3, Yahoo Finance e Banco Central, métricas de carteira
+│   └── market_style.py         tema escuro dos gráficos de mercado
+├── figures/                    gráficos exportados pelos notebooks (c1-* a c8-*)
+├── presentation/
+│   ├── build_slides.py         monta o .pptx a partir dos dados
+│   ├── export.ps1              exporta PDF e imagens dos slides (precisa do PowerPoint)
 │   ├── slides/                 imagens dos slides usadas no site
 │   └── olist-storytelling.pptx / .pdf
-└── dados/                      datasets da Olist e cache de mercado (fora do git)
+├── tests/                      testes da preparação dos dados com uma amostra sintética
+└── data/                       datasets da Olist e cache de mercado (fora do git)
 ```
 
 ## Gráficos
