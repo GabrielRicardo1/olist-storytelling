@@ -16,7 +16,7 @@ const CONFIG = {
   // texts that are not translated: language names in the switch and the GR monogram (aria-hidden, the link has a translated label)
   allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English', 'G', 'R'],
   // keys where English writes times or dates differently (22h -> 10 p.m., 26/10/2026 -> October 26, 2026)
-  differentNumbers: ['vendas.achado.5', 'satisfacao.achado.4', 'renda-variavel.achado.3'],
+  differentNumbers: ['vendas.achado.5', 'satisfacao.achado.4', 'acoes.achado.3'],
 };
 
 // ---- minimal HTML reader, no dependencies

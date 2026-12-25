@@ -10,7 +10,7 @@ Projeto de análise de dados em duas partes sobre o e-commerce brasileiro.
 2. **O mercado.** O mesmo setor visto pela bolsa. São três análises:
    - as ações de e-commerce na B3 e nos EUA;
    - uma estratégia de trading com machine learning;
-   - um estudo de renda variável com 64 ações da B3: risco, beta, correlação, fatores, carteiras fora da amostra e VaR.
+   - um estudo de ações com 64 papéis da B3: risco, beta, correlação, fatores, carteiras fora da amostra e VaR.
 
 São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação de 24 slides gerada a partir dos dados.
 
@@ -48,12 +48,12 @@ São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação
 |---|---|---|
 | 6 | O e-commerce na bolsa: B3, EUA, juros e dólar | [scene-6-stock-market.ipynb](notebooks/scene-6-stock-market.ipynb) |
 | 7 | Estratégia de trading com machine learning e backtest | [scene-7-trading-strategy.ipynb](notebooks/scene-7-trading-strategy.ipynb) |
-| 8 | Renda variável na B3: risco, fatores, carteiras e VaR | [scene-8-equities.ipynb](notebooks/scene-8-equities.ipynb) |
+| 8 | Ações na B3: risco, fatores, carteiras e VaR | [scene-8-equities.ipynb](notebooks/scene-8-equities.ipynb) |
 
 ### Ações de e-commerce (cena 6)
 
 - O arquivo oficial da B3 (COTAHIST) traz preços sem ajuste: o desdobramento de 8 para 1 da MGLU3 em 2017 aparece como uma queda de 87%.
-- Entre jan/2017 e ago/2018 a receita da Olist cresceu 7,3x e a ação da Magazine Luiza, 8,1x. A correlação nos níveis chega a 0,89, mas some nas variações mensais.
+- Entre jan/2017 e ago/2018 a receita da Olist cresceu 7,3x e a ação da Magazine Luiza, 8,1x. A correlação nos níveis vai de 0,60 a 0,89 (S&P 500), mas some nas variações mensais.
 - De 2012 a 2026, em reais, Amazon subiu 8.592% e Mercado Livre 5.724%. Casas Bahia e Americanas perderam 99%.
 
 ### Trading com machine learning (cena 7)
@@ -66,14 +66,14 @@ Segue o roteiro do notebook [Building an Asset Trading Strategy](https://www.kag
 
 ![Backtest](figures/c7-10-backtest.png)
 
-### Renda variável na B3 (cena 8)
+### Ações na B3 (cena 8)
 
 - De 2014 a 2026, o BOVA11 rendeu 11,0% ao ano, menos de um ponto acima do CDI (10,1%), com 24% de volatilidade.
 - O Ibovespa teve 16 dias além de 4 desvios padrão; uma curva normal preveria 0,2. Os piores foram em março de 2020 e em 26/10/2026, primeiro pregão depois do segundo turno da eleição.
 - Beta alto não pagou mais: o terço de ações com beta mais baixo teve Sharpe mediano de 0,20, contra 0,10 do terço mais alto.
 - Empresas domésticas e exportadoras de commodities formam dois blocos que pouco se correlacionam.
 - Momento foi o único fator com retorno positivo (7,9% ao ano no longo-curto), mas com t de 1,3.
-- Com rebalanceamento mensal fora da amostra e custos, todas as regras de carteira bateram o BOVA11. A mínima variância teve a menor queda (-35% contra -47%) sem precisar prever retorno. O universo usa os tickers de hoje e deixa de fora as empresas que saíram da bolsa; esse viés de sobrevivência deixa as regras melhores do que teriam sido, principalmente as que compram as vencedoras do passado.
+- Com rebalanceamento mensal fora da amostra e custos, todas as regras de carteira bateram o BOVA11, com Sharpe de 0,23 a 0,54 contra 0,16. O Sharpe usa a média aritmética dos retornos diários acima do CDI, anualizada, que fica acima do retorno composto de 11,0% ao ano; por isso o 0,16 não sai direto da conta com 11,0%, 10,1% e 24%. A mínima variância teve a menor queda (-35% contra -47%) sem precisar prever retorno. O universo usa os tickers de hoje e deixa de fora as empresas que saíram da bolsa; esse viés de sobrevivência deixa as regras melhores do que teriam sido, principalmente as que compram as vencedoras do passado.
 - No backtest do VaR de 99% do Ibovespa, só o método histórico (janela de 500 pregões) passou no teste de Kupiec. O [Lastro](https://github.com/GabrielRicardo1/lastro) chega a outro resultado (histórico simples reprovado em cerca de 70% das ações) porque testa outra coisa: ações individuais, janela de 250 pregões e simulação histórica filtrada (FHS), que não entra aqui. Um índice diversificado com janela mais longa é mais fácil para o VaR histórico simples do que uma ação sozinha.
 
 ![Carteiras](figures/c8-8-carteiras.png)
@@ -96,7 +96,7 @@ Os notebooks também podem ser abertos um a um no Jupyter, a partir da pasta `no
 
 `presentation/export.ps1` exporta o PDF e as imagens dos slides usadas no site (precisa do PowerPoint no Windows). Para ver o site localmente, abra `index.html` no navegador. No GitHub Pages, publique a partir da branch `main`, pasta raiz.
 
-O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/*.test.mjs` confere as duas versões Os gráficos acompanham: `python reproduce.py --en` roda os notebooks com `OLIST_FIG_LANG=en`, e `notebooks/figure_lang.py` traduz cada texto do gráfico com `notebooks/figures_en.json` e grava em `figures/en/`, com números no formato inglês. Os slides continuam em português.
+O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/*.test.mjs` confere as duas versões. Os gráficos acompanham: `python reproduce.py --en` roda os notebooks com `OLIST_FIG_LANG=en`, e `notebooks/figure_lang.py` traduz cada texto do gráfico com `notebooks/figures_en.json` e grava em `figures/en/`, com números no formato inglês. Os slides continuam em português.
 
 ## Dados
 
@@ -137,7 +137,7 @@ olist-storytelling/
 ├── requirements.txt
 ├── requirements-ci.txt         só o que os testes usam
 ├── constraints.txt             versões dos pacotes na última execução dos notebooks
-├── site/                       css e js do site
+├── site/                       css, js e fontes do site (Newsreader e Geist)
 ├── notebooks/
 │   ├── scene-1 ... scene-5     parte 1: operação da Olist
 │   ├── scene-6 ... scene-8     parte 2: mercado financeiro

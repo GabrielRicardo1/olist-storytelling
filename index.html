@@ -17,6 +17,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2312161e'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23d4b06a' stroke-width='1.5'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Georgia, serif' font-size='25' letter-spacing='-1' fill='%23f4f1ea'%3EG%3Ctspan fill='%23d4b06a'%3ER%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="site/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site/style.css">
   <!-- language before the first paint: ?lang=en or ?lang=pt wins and is saved; otherwise the saved choice. Charts follow the language (figures/en/). -->
   <script>(function(){var d=document.documentElement,l=null;try{var q=new URLSearchParams(location.search).get("lang");q=q&&q.toLowerCase();l=q==="en"?"en":q==="pt"||q==="pt-br"?"pt-BR":null;if(l)localStorage.setItem("lang",l);else l=localStorage.getItem("lang")}catch(e){}if(l!=="en")return;d.lang="en";d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="IMG"){var s=n.getAttribute("src");if(s&&s.indexOf("figures/")===0&&s.indexOf("figures/en/")!==0)n.setAttribute("src","figures/en/"+s.slice(8))}})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})})();</script>
@@ -28,16 +32,18 @@
   <div class="conteudo">
     <a class="gr" href="https://gabrielricardo1.github.io/projetos/olist/" aria-label="Portfólio de Gabriel Couto Ricardo" data-i18n-attr="aria-label:menu.portfolio"><span aria-hidden="true">G<i>R</i></span></a>
     <a class="marca" href="#topo" data-i18n="menu.marca">Olist: do pedido à bolsa</a>
-    <a class="item" href="#vendas" data-i18n="menu.vendas">Vendas</a>
-    <a class="item" href="#entregas" data-i18n="menu.entregas">Entregas</a>
-    <a class="item" href="#pagamentos" data-i18n="menu.pagamentos">Pagamentos</a>
-    <a class="item" href="#satisfacao" data-i18n="menu.satisfacao">Satisfação</a>
-    <a class="item" href="#marketing" data-i18n="menu.marketing">Marketing</a>
-    <a class="item" href="#mercado" data-i18n="menu.mercado">Bolsa</a>
-    <a class="item" href="#trading" data-i18n="menu.trading">Trading</a>
-    <a class="item" href="#renda-variavel" data-i18n="menu.renda-variavel">Renda variável</a>
-    <a class="item" href="#apresentacao" data-i18n="menu.apresentacao">Apresentação</a>
-    <a class="item" href="#metodo" data-i18n="menu.metodo">Método</a>
+    <div class="itens">
+      <a class="item" href="#vendas" data-i18n="menu.vendas">Vendas</a>
+      <a class="item" href="#entregas" data-i18n="menu.entregas">Entregas</a>
+      <a class="item" href="#pagamentos" data-i18n="menu.pagamentos">Pagamentos</a>
+      <a class="item" href="#satisfacao" data-i18n="menu.satisfacao">Satisfação</a>
+      <a class="item" href="#marketing" data-i18n="menu.marketing">Marketing</a>
+      <a class="item" href="#mercado" data-i18n="menu.mercado">Bolsa</a>
+      <a class="item" href="#trading" data-i18n="menu.trading">Trading</a>
+      <a class="item" href="#acoes" data-i18n="menu.acoes">Ações</a>
+      <a class="item" href="#apresentacao" data-i18n="menu.apresentacao">Apresentação</a>
+      <a class="item" href="#metodo" data-i18n="menu.metodo">Método</a>
+    </div>
     <div class="idioma" role="group" aria-label="Idioma" data-i18n-attr="aria-label:idioma.grupo">
       <button type="button" lang="pt-BR" data-lang="pt-BR" aria-label="Português (Brasil)" aria-pressed="true">PT-BR</button>
       <span aria-hidden="true">|</span>
@@ -270,7 +276,7 @@
       <ul>
         <li data-i18n="mercado.achado.1">O COTAHIST traz o preço sem ajuste: o desdobramento de 8 para 1 da MGLU3 em 2017 aparece como queda de 87%. Antes de qualquer conta, é preciso ajustar.</li>
         <li data-i18n="mercado.achado.2">No período da Olist, Magazine Luiza subiu 8,1x, B2W 2,2x e o Ibovespa 1,2x. Lojas Americanas ficou em 0,9x.</li>
-        <li data-i18n="mercado.achado.3">Nos níveis, a receita da Olist tem correlação de até 0,89 com as ações. Nas variações mensais, a relação quase some.</li>
+        <li data-i18n="mercado.achado.3">Nos níveis, a receita da Olist tem correlação de 0,60 a 0,89 (S&amp;P 500) com os ativos. Nas variações mensais, a relação quase some.</li>
         <li data-i18n="mercado.achado.4">O CDI caiu de 13,6% para 6,4% ao ano durante o período, cenário que favorece consumo e ações de crescimento.</li>
         <li data-i18n="mercado.achado.5">De 2012 a 2026, em reais, Amazon subiu 8.592% e Mercado Livre 5.724%, com o melhor retorno por risco. Casas Bahia e Americanas perderam 99%, e a MGLU3 terminou novembro de 2026 95% abaixo do pico.</li>
       </ul>
@@ -343,52 +349,53 @@
     <figure><img src="figures/c7-11-ativos.png" alt="Sharpe de cada estratégia em seis ativos" data-i18n-attr="alt:fig.c7-11-ativos" loading="lazy"></figure>
   </section>
 
-  <section id="renda-variavel">
-    <div class="cena-rotulo" data-i18n="renda-variavel.cena">Cena 8</div>
-    <h2 data-i18n="renda-variavel.titulo">Renda variável na B3: risco, fatores e carteiras</h2>
-    <p class="intro" data-i18n="renda-variavel.intro">64 ações líquidas de 10 setores, de 2012 a novembro de 2026. Formato dos retornos, volatilidade,
+  <section id="acoes">
+    <div class="cena-rotulo" data-i18n="acoes.cena">Cena 8</div>
+    <h2 data-i18n="acoes.titulo">Ações na B3: risco, fatores e carteiras</h2>
+    <p class="intro" data-i18n="acoes.intro">64 ações líquidas de 10 setores, de 2012 a novembro de 2026. Formato dos retornos, volatilidade,
       beta, correlação, fatores construídos com os próprios dados, cinco regras de carteira testadas fora da amostra com
       custos e backtest de VaR.</p>
 
 
     <div class="achados">
       <ul>
-        <li data-i18n="renda-variavel.achado.1">O prêmio da bolsa foi pequeno: de 2014 a 2026 o BOVA11 rendeu 11,0% ao ano, contra 10,1% do CDI, com 24% de volatilidade.</li>
-        <li data-i18n="renda-variavel.achado.2">Oito setores diferentes lideraram em 15 anos. Consumo e varejo subiu 112% em 2017 e caiu 57% em 2024.</li>
-        <li data-i18n="renda-variavel.achado.3">O Ibovespa teve 16 dias além de 4 desvios; pela normal seriam 0,2. Os piores: março de 2020 e 26/10/2026.</li>
-        <li data-i18n="renda-variavel.achado.4">Beta alto não pagou mais: Sharpe mediano de 0,20 no terço de beta baixo e 0,10 no alto.</li>
-        <li data-i18n="renda-variavel.achado.5">Empresas domésticas e exportadoras formam dois blocos que pouco se correlacionam.</li>
-        <li data-i18n="renda-variavel.achado.6">Todas as regras de carteira bateram o BOVA11 com custos (Sharpe de 0,23 a 0,54, contra 0,16). A mínima variância teve a menor queda, -35% contra -47%, sem precisar prever retorno. Ressalva: o universo só tem ações listadas hoje, e esse viés de sobrevivência deixa o resultado otimista.</li>
-        <li data-i18n="renda-variavel.achado.7">No backtest de VaR de 99% do Ibovespa, com janela de 500 pregões, só o histórico passou no teste de Kupiec. A curva normal subestima o risco. No Lastro, com ações individuais e janela de 250, o histórico simples é reprovado na maioria dos ativos e a simulação filtrada (FHS) se sai melhor.</li>
+        <li data-i18n="acoes.achado.1">O prêmio da bolsa foi pequeno: de 2014 a 2026 o BOVA11 rendeu 11,0% ao ano, contra 10,1% do CDI, com 24% de volatilidade.</li>
+        <li data-i18n="acoes.achado.2">Oito setores diferentes lideraram em 15 anos. Consumo e varejo subiu 112% em 2017 e caiu 57% em 2024.</li>
+        <li data-i18n="acoes.achado.3">O Ibovespa teve 16 dias além de 4 desvios; pela normal seriam 0,2. Os piores: março de 2020 e 26/10/2026.</li>
+        <li data-i18n="acoes.achado.4">Beta alto não pagou mais: Sharpe mediano de 0,20 no terço de beta baixo e 0,10 no alto.</li>
+        <li data-i18n="acoes.achado.5">Empresas domésticas e exportadoras formam dois blocos que pouco se correlacionam.</li>
+        <li data-i18n="acoes.achado.6">Todas as regras de carteira bateram o BOVA11 com custos (Sharpe de 0,23 a 0,54, contra 0,16). A mínima variância teve a menor queda, -35% contra -47%, sem precisar prever retorno. Ressalva: o universo só tem ações listadas hoje, e esse viés de sobrevivência deixa o resultado otimista.</li>
+        <li data-i18n="acoes.achado.7">No backtest de VaR de 99% do Ibovespa, com janela de 500 pregões, só o histórico passou no teste de Kupiec. A curva normal subestima o risco. No Lastro, com ações individuais e janela de 250, o histórico simples é reprovado na maioria dos ativos e a simulação filtrada (FHS) se sai melhor.</li>
       </ul>
     </div>
+    <p class="nota" data-i18n="acoes.nota.sharpe">O Sharpe usa a média aritmética dos retornos diários acima do CDI, anualizada e dividida pela volatilidade. Essa média fica acima do retorno composto de 11,0% ao ano, por isso o Sharpe de 0,16 do BOVA11 não sai direto da conta com 11,0%, 10,1% e 24%.</p>
 
-    <h3 data-i18n="renda-variavel.sub.1">Setores ano a ano</h3>
+    <h3 data-i18n="acoes.sub.1">Setores ano a ano</h3>
     <figure><img src="figures/c8-1-setores-por-ano.png" alt="Mapa de calor do retorno anual de cada setor da B3 de 2012 a 2026" data-i18n-attr="alt:fig.c8-1-setores-por-ano" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.2">Caudas e volatilidade</h3>
+    <h3 data-i18n="acoes.sub.2">Caudas e volatilidade</h3>
     <figure><img src="figures/c8-2-caudas.png" alt="Distribuição dos retornos diários do Ibovespa contra a curva normal" data-i18n-attr="alt:fig.c8-2-caudas" loading="lazy"></figure>
     <figure><img src="figures/c8-3-volatilidade.png" alt="Volatilidade do Ibovespa e autocorrelação dos retornos" data-i18n-attr="alt:fig.c8-3-volatilidade" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.3">Beta</h3>
+    <h3 data-i18n="acoes.sub.3">Beta</h3>
     <figure><img src="figures/c8-4-beta-sharpe.png" alt="Beta contra Sharpe de 64 ações da B3" data-i18n-attr="alt:fig.c8-4-beta-sharpe" loading="lazy"></figure>
     <figure><img src="figures/c8-5-beta-movel.png" alt="Beta móvel de MGLU3, ITUB4, VALE3 e TAEE11" data-i18n-attr="alt:fig.c8-5-beta-movel" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.4">Correlação</h3>
-    <p class="pergunta" data-i18n="renda-variavel.pergunta.1">Ações reordenadas por agrupamento hierárquico: as mais parecidas ficam lado a lado.</p>
+    <h3 data-i18n="acoes.sub.4">Correlação</h3>
+    <p class="pergunta" data-i18n="acoes.pergunta.1">Ações reordenadas por agrupamento hierárquico: as mais parecidas ficam lado a lado.</p>
     <figure><img src="figures/c8-6-correlacao-clusters.png" alt="Matriz de correlação das ações agrupadas" data-i18n-attr="alt:fig.c8-6-correlacao-clusters" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.5">Fatores</h3>
-    <p class="pergunta" data-i18n="renda-variavel.pergunta.2">Todo mês, terço comprado menos terço vendido por momento, volatilidade e retorno do último mês.</p>
+    <h3 data-i18n="acoes.sub.5">Fatores</h3>
+    <p class="pergunta" data-i18n="acoes.pergunta.2">Todo mês, terço comprado menos terço vendido por momento, volatilidade e retorno do último mês.</p>
     <figure><img src="figures/c8-7-fatores.png" alt="Retorno acumulado dos fatores momento, baixa volatilidade, reversão e mercado" data-i18n-attr="alt:fig.c8-7-fatores" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.6">Carteiras fora da amostra</h3>
-    <p class="pergunta" data-i18n="renda-variavel.pergunta.3">Rebalanceamento mensal só com dados do passado, 0,10% de custo por troca e no máximo 10% por ação nas otimizadas.</p>
+    <h3 data-i18n="acoes.sub.6">Carteiras fora da amostra</h3>
+    <p class="pergunta" data-i18n="acoes.pergunta.3">Rebalanceamento mensal só com dados do passado, 0,10% de custo por troca e no máximo 10% por ação nas otimizadas.</p>
     <figure><img src="figures/c8-8-carteiras.png" alt="Patrimônio de cinco regras de carteira e do BOVA11 desde 2014" data-i18n-attr="alt:fig.c8-8-carteiras" loading="lazy"></figure>
     <figure><img src="figures/c8-9-carteiras-risco-retorno.png" alt="Retorno contra volatilidade das carteiras" data-i18n-attr="alt:fig.c8-9-carteiras-risco-retorno" loading="lazy"></figure>
     <figure><img src="figures/c8-10-pesos-setor.png" alt="Peso de cada setor na carteira de mínima variância" data-i18n-attr="alt:fig.c8-10-pesos-setor" loading="lazy"></figure>
 
-    <h3 data-i18n="renda-variavel.sub.7">VaR e expected shortfall</h3>
+    <h3 data-i18n="acoes.sub.7">VaR e expected shortfall</h3>
     <figure><img src="figures/c8-11-var.png" alt="Retorno diário do Ibovespa e VaR de 99% por três métodos" data-i18n-attr="alt:fig.c8-11-var" loading="lazy"></figure>
   </section>
 </div>
