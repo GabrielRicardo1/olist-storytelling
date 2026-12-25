@@ -4,14 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.titulo">Olist: do pedido à bolsa | Gabriel Couto Ricardo</title>
-  <meta name="description" data-i18n-attr="content:meta.descricao" content="Análise de 97 mil pedidos do e-commerce Olist: vendas, entregas, pagamentos, satisfação e métricas de marketing, mais o e-commerce na bolsa, uma estratégia de trading com machine learning e um estudo de renda variável na B3.">
+  <meta name="description" data-i18n-attr="content:meta.descricao" content="97 mil pedidos da Olist: vendas, entregas, pagamentos e satisfação, mais o e-commerce na bolsa, trading com machine learning e risco de ações na B3.">
+  <link rel="canonical" href="https://gabrielricardo1.github.io/olist-storytelling/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Gabriel Couto Ricardo">
+  <meta property="og:title" content="Olist: do pedido à bolsa">
+  <meta property="og:description" content="97 mil pedidos da Olist: vendas, entregas, pagamentos e satisfação, mais o e-commerce na bolsa, trading com machine learning e risco de ações na B3.">
+  <meta property="og:url" content="https://gabrielricardo1.github.io/olist-storytelling/">
+  <meta property="og:image" content="https://gabrielricardo1.github.io/og/olist.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="site/style.css">
-  <script>try{if(localStorage.getItem("lang")==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},3000)}}catch(e){}</script>
+  <!-- language before the first paint: ?lang=en or ?lang=pt wins and is saved; otherwise the saved choice. Charts follow the language (figures/en/). -->
+  <script>(function(){var d=document.documentElement,l=null;try{var q=new URLSearchParams(location.search).get("lang");q=q&&q.toLowerCase();l=q==="en"?"en":q==="pt"||q==="pt-br"?"pt-BR":null;if(l)localStorage.setItem("lang",l);else l=localStorage.getItem("lang")}catch(e){}if(l!=="en")return;d.lang="en";d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="IMG"){var s=n.getAttribute("src");if(s&&s.indexOf("figures/")===0&&s.indexOf("figures/en/")!==0)n.setAttribute("src","figures/en/"+s.slice(8))}})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})})();</script>
 </head>
 <body>
 
-<nav class="menu">
+<a class="pular" href="#conteudo" data-i18n="menu.pular">Pular para o conteúdo</a>
+<nav class="menu" aria-label="Seções" data-i18n-attr="aria-label:menu.secoes">
   <div class="conteudo">
+    <a class="gr" href="https://gabrielricardo1.github.io/projetos/olist/" aria-label="Portfólio de Gabriel Couto Ricardo" data-i18n-attr="aria-label:menu.portfolio"><span aria-hidden="true">G<i>R</i></span></a>
     <a class="marca" href="#topo" data-i18n="menu.marca">Olist: do pedido à bolsa</a>
     <a class="item" href="#vendas" data-i18n="menu.vendas">Vendas</a>
     <a class="item" href="#entregas" data-i18n="menu.entregas">Entregas</a>
@@ -31,6 +46,7 @@
   </div>
 </nav>
 
+<main id="conteudo">
 <header class="abertura" id="topo">
   <div class="conteudo">
     <h1 data-i18n="abertura.titulo">A Olist cresceu com clientes novos, mas quase nenhum volta, e o atraso na entrega é o que mais derruba a nota</h1>
@@ -49,7 +65,7 @@
   <div class="resumo" role="region" aria-label="Resumo" data-i18n-attr="aria-label:resumo.rotulo">
     <div class="linha"><strong data-i18n="resumo.1.numero">2,4x</strong><span data-i18n="resumo.1.medida">pedidos de janeiro a agosto de 2018 contra o mesmo período de 2017</span><em data-i18n="resumo.1.leitura">O ticket médio ficou parado: quem cresceu foi a base de clientes.</em></div>
     <div class="linha alerta"><strong data-i18n="resumo.2.numero">3%</strong><span data-i18n="resumo.2.medida">dos clientes compraram mais de uma vez em 20 meses</span><em data-i18n="resumo.2.leitura">Quase toda venda é a primeira e a última daquele cliente.</em></div>
-    <div class="linha alerta"><strong data-i18n="resumo.3.numero">47%</strong><span data-i18n="resumo.3.medida">dos pedidos atrasados levam nota 1, contra 8% dos que chegam no prazo</span><em data-i18n="resumo.3.leitura">Só 8% atrasam, mas é o que mais pesa na avaliação.</em></div>
+    <div class="linha alerta"><strong data-i18n="resumo.3.numero">54%</strong><span data-i18n="resumo.3.medida">dos pedidos atrasados levam nota 1, contra 8% dos que chegam no prazo</span><em data-i18n="resumo.3.leitura">Só 7% atrasam, mas é o que mais pesa na avaliação.</em></div>
     <div class="linha"><strong data-i18n="resumo.4.numero">77,5%</strong><span data-i18n="resumo.4.medida">dos clientes satisfeitos, acima da meta de 70%</span><em data-i18n="resumo.4.leitura">A meta está batida; a nota cai justamente nos meses de mais atraso.</em></div>
   </div>
 
@@ -100,7 +116,7 @@
     <div class="achados">
       <ul>
         <li data-i18n="entregas.achado.1">As vendas são concentradas: 5 de 71 categorias somam 41% dos itens, e a cidade de São Paulo faz 16% dos pedidos, 2,2x o Rio de Janeiro.</li>
-        <li data-i18n="entregas.achado.2">O prazo que o cliente vê na compra é 2,3x o tempo real de entrega (mediana de 23 dias contra 10). Só 8% dos pedidos atrasam, mas um prazo de três semanas na vitrine pode custar vendas.</li>
+        <li data-i18n="entregas.achado.2">O prazo que o cliente vê na compra é 2,3x o tempo real de entrega (mediana de 23 dias contra 10). Só 7% dos pedidos atrasam, mas um prazo de três semanas na vitrine pode custar vendas.</li>
         <li data-i18n="entregas.achado.3">A entrega ficou mais lenta depois da Black Friday (14,2 dias em fevereiro de 2018) e melhorou ao longo do ano.</li>
         <li data-i18n="entregas.achado.4">O tipo de produto pesa no prazo: alimentos chegam em 7 dias, móveis de escritório em 19.</li>
         <li data-i18n="entregas.achado.5">Somar o dataset sem tratar as repetições infla o faturamento em 29%.</li>
@@ -163,14 +179,14 @@
   <section id="satisfacao">
     <div class="cena-rotulo" data-i18n="satisfacao.cena">Cena 4</div>
     <h2 data-i18n="satisfacao.titulo">Satisfação dos clientes</h2>
-    <p class="intro" data-i18n="satisfacao.intro">O que as avaliações dizem e o que mais pesa nelas. Cada pedido conta uma vez, mesmo tendo várias linhas no dataset.</p>
+    <p class="intro" data-i18n="satisfacao.intro">O que as avaliações dizem e o que mais pesa nelas. Cada pedido conta uma vez, mesmo tendo várias linhas no dataset. O atraso é contado em dias de calendário: entregue no dia prometido, a qualquer hora, está no prazo.</p>
 
     <div class="achados">
       <ul>
         <li data-i18n="satisfacao.achado.1">58% dos pedidos levam nota 5 e 77,5% dos clientes ficam satisfeitos, acima da meta de 70%.</li>
-        <li data-i18n="satisfacao.achado.2">O que mais derruba a nota é o atraso: no prazo, 8% dos pedidos levam nota 1; atrasados, 47%. Com 4 dias ou mais de atraso a média fica abaixo de 2,5.</li>
+        <li data-i18n="satisfacao.achado.2">O que mais derruba a nota é o atraso: no prazo, 8% dos pedidos levam nota 1; atrasados, 54%. Com 1 a 3 dias de atraso a média já cai para 3,28 e, com 4 dias ou mais, fica abaixo de 2,5.</li>
         <li data-i18n="satisfacao.achado.3">Chegar antes do prazo não aumenta a nota. Chegar depois derruba.</li>
-        <li data-i18n="satisfacao.achado.4">As piores notas (nov/17, fev/18 e mar/18) coincidem com os meses de mais atraso, entre 14% e 21% dos pedidos.</li>
+        <li data-i18n="satisfacao.achado.4">As piores notas (nov/17, fev/18 e mar/18) coincidem com os meses de mais atraso, entre 12% e 19% dos pedidos.</li>
         <li data-i18n="satisfacao.achado.5">Móveis de escritório tem a pior nota (3,62) e a entrega mais lenta. Nos estados, a nota vai de 4,20 em SP a 3,68 em RR.</li>
       </ul>
     </div>
@@ -209,7 +225,7 @@
         <li data-i18n="marketing.achado.2">Só 3% dos clientes compraram mais de uma vez em 20 meses. Recompra é a maior oportunidade que os dados mostram.</li>
         <li data-i18n="marketing.achado.3">As 5 maiores categorias trazem 41% da receita de 2018. Entre as grandes, relógios e presentes foi a que mais cresceu, 3,5x.</li>
         <li data-i18n="marketing.achado.4">Informática e acessórios cai pela metade no fim de semana. Presentes e casa seguram melhor.</li>
-        <li data-i18n="marketing.achado.5">De cada 100 pedidos, 74 chegam no prazo e recebem nota 4 ou 5. A maior perda do funil está depois da entrega.</li>
+        <li data-i18n="marketing.achado.5">De cada 100 pedidos, 75 chegam no prazo e recebem nota 4 ou 5. A maior perda do funil está depois da entrega.</li>
       </ul>
     </div>
 
@@ -256,7 +272,7 @@
         <li data-i18n="mercado.achado.2">No período da Olist, Magazine Luiza subiu 8,1x, B2W 2,2x e o Ibovespa 1,2x. Lojas Americanas ficou em 0,9x.</li>
         <li data-i18n="mercado.achado.3">Nos níveis, a receita da Olist tem correlação de até 0,89 com as ações. Nas variações mensais, a relação quase some.</li>
         <li data-i18n="mercado.achado.4">O CDI caiu de 13,6% para 6,4% ao ano durante o período, cenário que favorece consumo e ações de crescimento.</li>
-        <li data-i18n="mercado.achado.5">De 2012 a 2026, em reais, Amazon subiu 8592% e Mercado Livre 5724%, com o melhor retorno por risco. Casas Bahia e Americanas perderam 99%, e a MGLU3 terminou novembro de 2026 95% abaixo do pico.</li>
+        <li data-i18n="mercado.achado.5">De 2012 a 2026, em reais, Amazon subiu 8.592% e Mercado Livre 5.724%, com o melhor retorno por risco. Casas Bahia e Americanas perderam 99%, e a MGLU3 terminou novembro de 2026 95% abaixo do pico.</li>
       </ul>
     </div>
 
@@ -294,7 +310,7 @@
       <ul>
         <li data-i18n="trading.achado.1">Só com preço e volume os modelos acertam de 39% a 63%. Com indicadores técnicos, o XGBoost chega a 88%, mesmo salto do notebook original.</li>
         <li data-i18n="trading.achado.2">Esse acerto não é previsão: o alvo é feito com médias móveis do preço de hoje, e repetir o sinal de ontem acerta 97%.</li>
-        <li data-i18n="trading.achado.3">Quando o alvo é o preço daqui a 5 pregões, o melhor modelo fica 2,4 pontos acima de um chute fixo, dentro da margem de erro.</li>
+        <li data-i18n="trading.achado.3">Quando o alvo é o preço daqui a 5 pregões, o melhor modelo fica 2,4 pontos acima de um chute fixo, dentro da margem de erro. A margem trata cada dia como independente; como os alvos de 5 pregões se sobrepõem, a margem real é mais larga e o empate se reforça.</li>
         <li data-i18n="trading.achado.4">No backtest de 2016 a 2026, sair da MGLU3 quando a tendência vira limitou a queda a 74%. O modelo e a regra simples de médias tiveram Sharpe parecido.</li>
         <li data-i18n="trading.achado.5">Em Mercado Livre, Amazon e S&amp;P 500, ficar comprado teve o melhor Sharpe. O modelo só ganhou em MGLU3.</li>
       </ul>
@@ -342,8 +358,8 @@
         <li data-i18n="renda-variavel.achado.3">O Ibovespa teve 16 dias além de 4 desvios; pela normal seriam 0,2. Os piores: março de 2020 e 26/10/2026.</li>
         <li data-i18n="renda-variavel.achado.4">Beta alto não pagou mais: Sharpe mediano de 0,20 no terço de beta baixo e 0,10 no alto.</li>
         <li data-i18n="renda-variavel.achado.5">Empresas domésticas e exportadoras formam dois blocos que pouco se correlacionam.</li>
-        <li data-i18n="renda-variavel.achado.6">Todas as regras de carteira bateram o BOVA11 com custos (Sharpe de 0,23 a 0,54, contra 0,16). A mínima variância teve a menor queda, -35% contra -47%, sem precisar prever retorno.</li>
-        <li data-i18n="renda-variavel.achado.7">No backtest de VaR de 99%, só o histórico passou no teste de Kupiec. A curva normal subestima o risco.</li>
+        <li data-i18n="renda-variavel.achado.6">Todas as regras de carteira bateram o BOVA11 com custos (Sharpe de 0,23 a 0,54, contra 0,16). A mínima variância teve a menor queda, -35% contra -47%, sem precisar prever retorno. Ressalva: o universo só tem ações listadas hoje, e esse viés de sobrevivência deixa o resultado otimista.</li>
+        <li data-i18n="renda-variavel.achado.7">No backtest de VaR de 99% do Ibovespa, com janela de 500 pregões, só o histórico passou no teste de Kupiec. A curva normal subestima o risco. No Lastro, com ações individuais e janela de 250, o histórico simples é reprovado na maioria dos ativos e a simulação filtrada (FHS) se sai melhor.</li>
       </ul>
     </div>
 
@@ -424,12 +440,17 @@
     </dl>
   </section>
 
-  <footer data-i18n-html="rodape">
-    Gabriel Couto Ricardo. Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian
-    E-Commerce Public Dataset by Olist</a>, licença CC BY-NC-SA 4.0. Dados de mercado: B3, Yahoo Finance e Banco
-    Central do Brasil. Nada aqui é recomendação de investimento.
-  </footer>
 </div>
+</main>
+
+<footer class="rodape">
+  <div class="conteudo">
+    <p data-i18n-html="rodape">Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian
+      E-Commerce Public Dataset by Olist</a>, licença CC BY-NC-SA 4.0. Dados de mercado: B3, Yahoo Finance e Banco
+      Central do Brasil. Nada aqui é recomendação de investimento.</p>
+    <p class="assinatura" data-i18n-html="rodape.assinatura">Gabriel Couto Ricardo · <a href="https://gabrielricardo1.github.io/">Portfólio</a> · <a href="https://www.linkedin.com/in/gabrielcoutoricardo/">LinkedIn</a> · <a href="https://github.com/GabrielRicardo1/olist-storytelling">Código</a></p>
+  </div>
+</footer>
 
 <div class="ampliada"><img alt=""></div>
 <script src="site/i18n/pt-BR.js"></script>

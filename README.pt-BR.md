@@ -34,8 +34,8 @@ São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação
 | 5 | Métricas para o time de marketing | [scene-5-marketing.ipynb](notebooks/scene-5-marketing.ipynb) |
 
 - De janeiro a agosto, 2018 teve 2,4x os pedidos e a receita do mesmo período de 2017. O ticket médio ficou parado em R$ 161: o crescimento veio de clientes novos, e só 3% dos clientes compraram mais de uma vez.
-- Novembro de 2017 (Black Friday) foi o maior mês da série. Depois dele a receita se manteve perto de R$ 1 milhão por mês.
-- O prazo que o cliente vê na compra é 2,3x o tempo real de entrega. Só 8% dos pedidos atrasam, mas quando atrasam a nota 1 passa de 8% para 47% dos pedidos.
+- Novembro de 2017 (Black Friday) foi o maior mês da série. Os pedidos já cresciam mês a mês antes dele, e em 2018 a receita ficou perto de R$ 1 milhão por mês.
+- O prazo que o cliente vê na compra é 2,3x o tempo real de entrega. Só 6,7% dos pedidos chegam depois da data prometida, mas quando atrasam a nota 1 passa de 8% para 54% dos pedidos. O atraso é contado em dias de calendário: o prazo vem só com a data, então um pedido entregue à tarde no dia prometido chegou no prazo.
 - As piores notas do período (nov/17, fev/18 e mar/18) coincidem com os meses de mais atraso.
 - 77,5% dos clientes estão satisfeitos, acima da meta de 70%.
 - Cartão de crédito responde por 74% dos pagamentos, e 67% das compras no cartão são parceladas. Em 10x a compra média é 4,3x a compra à vista.
@@ -54,14 +54,14 @@ São 8 notebooks (as cenas), um site com todos os gráficos e uma apresentação
 
 - O arquivo oficial da B3 (COTAHIST) traz preços sem ajuste: o desdobramento de 8 para 1 da MGLU3 em 2017 aparece como uma queda de 87%.
 - Entre jan/2017 e ago/2018 a receita da Olist cresceu 7,3x e a ação da Magazine Luiza, 8,1x. A correlação nos níveis chega a 0,89, mas some nas variações mensais.
-- De 2012 a 2026, em reais, Amazon subiu 8592% e Mercado Livre 5724%. Casas Bahia e Americanas perderam 99%.
+- De 2012 a 2026, em reais, Amazon subiu 8.592% e Mercado Livre 5.724%. Casas Bahia e Americanas perderam 99%.
 
 ### Trading com machine learning (cena 7)
 
 Segue o roteiro do notebook [Building an Asset Trading Strategy](https://www.kaggle.com/code/shtrausslearning/building-an-asset-trading-strategy), do Kaggle, com MGLU3 no lugar do bitcoin.
 
 - O XGBoost acerta 88% do sinal de cruzamento de médias, como no original. Só que repetir o sinal de ontem acerta 97%: o alvo é feito com os mesmos dados das variáveis.
-- Prevendo a direção do preço em 5 pregões, o melhor modelo fica dentro da margem de erro de um chute fixo.
+- Prevendo a direção do preço em 5 pregões, o melhor modelo fica dentro da margem de erro de um chute fixo. A margem trata cada dia do teste como independente, mas os alvos de 5 pregões se sobrepõem, então a margem real é mais larga e o empate só se reforça.
 - No backtest de 2016 a 2026 com custos, seguir a tendência limitou a queda máxima da MGLU3 a 74%, contra 98% de ficar comprado. Em Mercado Livre, Amazon e S&P 500, ficar comprado foi melhor.
 
 ![Backtest](figures/c7-10-backtest.png)
@@ -73,8 +73,8 @@ Segue o roteiro do notebook [Building an Asset Trading Strategy](https://www.kag
 - Beta alto não pagou mais: o terço de ações com beta mais baixo teve Sharpe mediano de 0,20, contra 0,10 do terço mais alto.
 - Empresas domésticas e exportadoras de commodities formam dois blocos que pouco se correlacionam.
 - Momento foi o único fator com retorno positivo (7,9% ao ano no longo-curto), mas com t de 1,3.
-- Com rebalanceamento mensal fora da amostra e custos, todas as regras de carteira bateram o BOVA11. A mínima variância teve a menor queda (-35% contra -47%) sem precisar prever retorno.
-- No backtest do VaR de 99%, só o método histórico passou no teste de Kupiec.
+- Com rebalanceamento mensal fora da amostra e custos, todas as regras de carteira bateram o BOVA11. A mínima variância teve a menor queda (-35% contra -47%) sem precisar prever retorno. O universo usa os tickers de hoje e deixa de fora as empresas que saíram da bolsa; esse viés de sobrevivência deixa as regras melhores do que teriam sido, principalmente as que compram as vencedoras do passado.
+- No backtest do VaR de 99% do Ibovespa, só o método histórico (janela de 500 pregões) passou no teste de Kupiec. O [Lastro](https://github.com/GabrielRicardo1/lastro) chega a outro resultado (histórico simples reprovado em cerca de 70% das ações) porque testa outra coisa: ações individuais, janela de 250 pregões e simulação histórica filtrada (FHS), que não entra aqui. Um índice diversificado com janela mais longa é mais fácil para o VaR histórico simples do que uma ação sozinha.
 
 ![Carteiras](figures/c8-8-carteiras.png)
 
@@ -85,17 +85,18 @@ Nada aqui é recomendação de investimento.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -c constraints.txt   # constraints.txt: as versões da última execução
 
 python reproduce.py              # roda as 8 cenas em ordem e monta a apresentação
 python reproduce.py 6 7 8        # só as cenas de mercado (não precisam do dataset da Olist)
+python reproduce.py --en         # cópias em inglês dos gráficos em figures/en/ (os notebooks não mudam)
 ```
 
 Os notebooks também podem ser abertos um a um no Jupyter, a partir da pasta `notebooks/`. Cada notebook salva seus gráficos em `figures/`.
 
 `presentation/export.ps1` exporta o PDF e as imagens dos slides usadas no site (precisa do PowerPoint no Windows). Para ver o site localmente, abra `index.html` no navegador. No GitHub Pages, publique a partir da branch `main`, pasta raiz.
 
-O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/` confere as duas versões (os gráficos e os slides continuam em português).
+O site também está em inglês: o seletor PT-BR | EN no menu troca o idioma e guarda a escolha no navegador. Os textos ficam em `site/i18n/` e `node --test site/*.test.mjs` confere as duas versões Os gráficos acompanham: `python reproduce.py --en` roda os notebooks com `OLIST_FIG_LANG=en`, e `notebooks/figure_lang.py` traduz cada texto do gráfico com `notebooks/figures_en.json` e grava em `figures/en/`, com números no formato inglês. Os slides continuam em português.
 
 ## Dados
 
@@ -135,6 +136,7 @@ olist-storytelling/
 ├── reproduce.py                roda os notebooks e monta a apresentação
 ├── requirements.txt
 ├── requirements-ci.txt         só o que os testes usam
+├── constraints.txt             versões dos pacotes na última execução dos notebooks
 ├── site/                       css e js do site
 ├── notebooks/
 │   ├── scene-1 ... scene-5     parte 1: operação da Olist
@@ -142,8 +144,9 @@ olist-storytelling/
 │   ├── prep.py                 leitura dos dados da Olist e tabelas sem repetição
 │   ├── style.py                cores e funções de gráfico da parte 1
 │   ├── market.py               coleta de dados da B3, Yahoo Finance e Banco Central, métricas de carteira
-│   └── market_style.py         tema escuro dos gráficos de mercado
-├── figures/                    gráficos exportados pelos notebooks (c1-* a c8-*)
+│   ├── market_style.py         tema escuro dos gráficos de mercado
+│   └── figure_lang.py          cópias em inglês dos gráficos (figures/en/), com figures_en.json
+├── figures/                    gráficos exportados pelos notebooks (c1-* a c8-*); en/ tem as cópias em inglês
 ├── presentation/
 │   ├── build_slides.py         monta o .pptx a partir dos dados
 │   ├── export.ps1              exporta PDF e imagens dos slides (precisa do PowerPoint)

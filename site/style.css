@@ -1,7 +1,10 @@
 :root {
   --blue: #257de0;
+  --blue-text: #1b64be; /* text and active states: #257de0 on white is 4.1:1, below WCAG AA */
   --light-blue: #9cc3f0;
   --orange: #f47230;
+  --orange-text: #d35f1f; /* large numbers: 3.9:1 on white */
+  --brass: #8a6424;
   --text: #191919;
   --text-2: #5f6670;
   --line: #e6e9ee;
@@ -22,8 +25,16 @@ body {
   font-size: 17px;
 }
 
-a { color: var(--blue); text-decoration: none; }
+a { color: var(--blue-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* links inside running text are underlined, not told apart by color alone */
+p a, li a, dd a, .nota-tecnica a { text-decoration: underline; text-underline-offset: 2px; }
+
+:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.mercado :focus-visible, .abertura :focus-visible { outline-color: #9cc3f0; }
+
+.pular { position: absolute; left: 12px; top: -60px; z-index: 20; background: #fff; padding: 8px 14px; border-radius: 6px; }
+.pular:focus { top: 12px; }
 
 .conteudo { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
 
@@ -33,10 +44,18 @@ a:hover { text-decoration: underline; }
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
 }
-.menu .conteudo { display: flex; align-items: center; gap: 20px; height: 56px; overflow-x: auto; }
+.menu .conteudo { display: flex; align-items: center; gap: 20px; height: 56px; overflow-x: auto; scrollbar-width: thin; }
+.menu .gr { flex-shrink: 0; display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-left: -6px; margin-right: -10px; text-decoration: none; }
+.menu .gr span {
+  display: grid; grid-auto-flow: column; place-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--text); border-radius: 50%; color: var(--text);
+  font: 500 15px/1 Georgia, "Times New Roman", serif; letter-spacing: -0.06em;
+}
+.menu .gr i { color: var(--brass); }
+.menu .gr:hover span { border-color: var(--brass); }
 .menu .marca { font-weight: 700; color: var(--text); white-space: nowrap; margin-right: auto; }
-.menu a.item { color: var(--text-2); font-size: 15px; white-space: nowrap; }
-.menu a.item:hover, .menu a.item.ativo { color: var(--blue); text-decoration: none; }
+.menu a.item { color: var(--text-2); font-size: 15px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.menu a.item:hover, .menu a.item.ativo { color: var(--blue-text); text-decoration: none; }
 
 /* language switch: pinned to the right edge while the menu scrolls; on wide screens it sits in the margin, outside the column */
 .idioma {
@@ -44,16 +63,22 @@ a:hover { text-decoration: underline; }
   flex-shrink: 0; display: flex; align-items: center; gap: 2px;
   background: #fff; color: var(--text-2); font-size: 15px;
 }
+/* scroll hint: when the menu has more items to the right, they fade out next to the language switch */
+.idioma::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 40px; pointer-events: none;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); opacity: 0; transition: opacity 0.2s;
+}
+.menu .conteudo.mais .idioma::before { opacity: 1; }
 @media (min-width: 1320px) {
   .idioma { position: absolute; top: 0; bottom: 0; right: 24px; margin: 0; padding: 0; background: none; }
+  .idioma::before { display: none; }
 }
 .idioma button {
   font: inherit; font-size: 14px; color: var(--text-2); background: none; border: 0;
-  padding: 4px 6px; border-radius: 4px; cursor: pointer;
+  padding: 4px 6px; border-radius: 4px; cursor: pointer; min-width: 32px; min-height: 32px;
 }
-.idioma button:hover { color: var(--blue); }
-.idioma button[aria-pressed="true"] { color: var(--blue); font-weight: 700; }
-.idioma button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.idioma button:hover { color: var(--blue-text); }
+.idioma button[aria-pressed="true"] { color: var(--blue-text); font-weight: 700; }
 
 /* with EN saved, hide the page until the English text is in place */
 .i18n-pending body { visibility: hidden; }
@@ -70,8 +95,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--light-blue); color: #fff; font-size: 15px;
 }
 .botao:hover { text-decoration: none; }
-.botao.cheio { background: var(--blue); border-color: var(--blue); }
-.botao.cheio:hover { background: #1f6cc4; }
+.botao.cheio { background: var(--blue-text); border-color: var(--blue-text); }
+.botao.cheio:hover { background: #17559f; }
 
 /* summary: the number, what it measures and what it means */
 .resumo { padding: 40px 0 8px; }
@@ -81,7 +106,7 @@ a:hover { text-decoration: underline; }
 }
 .resumo .linha:first-child { border-top: 1px solid var(--line); }
 .resumo strong { font-size: 32px; line-height: 1.1; color: var(--blue); }
-.resumo .alerta strong { color: var(--orange); }
+.resumo .alerta strong { color: var(--orange-text); }
 .resumo em { font-style: normal; color: var(--text-2); }
 
 /* sections */
@@ -118,11 +143,11 @@ figcaption { font-size: 14px; color: var(--text-2); margin-top: 8px; }
   font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--line); background: #fff; color: var(--text);
 }
-.controles button:hover { border-color: var(--blue); color: var(--blue); }
+.controles button:hover { border-color: var(--blue-text); color: var(--blue-text); }
 .contador { color: var(--text-2); font-size: 15px; }
 .miniaturas { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 14px; }
 .miniaturas img { width: 100%; border: 2px solid transparent; border-radius: 4px; cursor: pointer; opacity: 0.6; }
-.miniaturas img.ativa { border-color: var(--blue); opacity: 1; }
+.miniaturas img.ativa { border-color: var(--blue-text); opacity: 1; }
 .miniaturas img:hover { opacity: 1; }
 
 /* methodology */
@@ -133,6 +158,8 @@ figcaption { font-size: 14px; color: var(--text-2); margin-top: 8px; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
 
 footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 15px; }
+footer p { margin: 0 0 10px; max-width: 860px; }
+footer .assinatura a { display: inline-block; padding: 4px 0; }
 
 /* zoomed chart */
 .ampliada {

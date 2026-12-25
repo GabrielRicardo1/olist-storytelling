@@ -65,3 +65,11 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => s && observer.observe(s));
+
+// menu on small screens: fade the right edge while there are more items to scroll to
+const bar = document.querySelector('.menu .conteudo');
+const updateHint = () => bar.classList.toggle('mais', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+bar.addEventListener('scroll', updateHint, { passive: true });
+window.addEventListener('resize', updateHint);
+window.i18n.onChange(updateHint);
+updateHint();

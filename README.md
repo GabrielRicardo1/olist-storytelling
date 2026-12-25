@@ -12,7 +12,7 @@ A two-part data analysis project on Brazilian e-commerce.
    - a machine learning trading strategy;
    - an equities study with 64 B3 stocks: risk, beta, correlation, factors, out-of-sample portfolios and VaR.
 
-There are 8 notebooks (the scenes), a site with every chart and a 24-slide deck generated from the data. The notebooks, charts and deck are in Portuguese; the site has a PT-BR | EN toggle.
+There are 8 notebooks (the scenes), a site with every chart and a 24-slide deck generated from the data. The notebooks and deck are in Portuguese; the charts have an English copy and the site has a PT-BR | EN toggle.
 
 | | |
 |---|---|
@@ -34,8 +34,8 @@ There are 8 notebooks (the scenes), a site with every chart and a 24-slide deck 
 | 5 | Metrics for the marketing team | [scene-5-marketing.ipynb](notebooks/scene-5-marketing.ipynb) |
 
 - From January to August, 2018 had 2.4x the orders and revenue of the same period in 2017. The average ticket stayed flat at R$ 161: growth came from new customers, and only 3% of customers bought more than once.
-- November 2017 (Black Friday) was the biggest month in the series. After it, revenue held at around R$ 1 million a month.
-- The delivery estimate shown at checkout is 2.3x the actual delivery time. Only 8% of orders arrive late, but when they do, the share of 1-star reviews goes from 8% to 47% of orders.
+- November 2017 (Black Friday) was the biggest month in the series. Orders were already growing month after month before it, and in 2018 revenue stayed at around R$ 1 million a month.
+- The delivery estimate shown at checkout is 2.3x the actual delivery time. Only 6.7% of orders arrive after the promised date, but when they do, the share of 1-star reviews goes from 8% to 54% of orders. Lateness is counted in calendar days: the estimate is a date with no time, so an order delivered in the afternoon of the promised day is on time.
 - The worst review months in the period (Nov/17, Feb/18 and Mar/18) match the months with the most late deliveries.
 - 77.5% of customers are satisfied, above the 70% target.
 - Credit cards account for 74% of payments, and 67% of credit card purchases are paid in installments. At 10 installments, the average purchase is 4.3x the single-payment purchase.
@@ -61,7 +61,7 @@ There are 8 notebooks (the scenes), a site with every chart and a 24-slide deck 
 Follows the Kaggle notebook [Building an Asset Trading Strategy](https://www.kaggle.com/code/shtrausslearning/building-an-asset-trading-strategy), with MGLU3 in place of bitcoin.
 
 - XGBoost gets 88% of the moving-average crossover signal right, as in the original. But repeating yesterday's signal gets 97% right: the target is built from the same data as the features.
-- Predicting the price direction 5 trading days ahead, the best model falls within the margin of error of a constant guess.
+- Predicting the price direction 5 trading days ahead, the best model falls within the margin of error of a constant guess. That margin treats each test day as independent, but the 5-day targets overlap, so the real margin is wider and the tie only gets stronger.
 - In the 2016 to 2026 backtest with costs, trend following limited MGLU3's maximum drawdown to 74%, against 98% for buy and hold. In Mercado Livre, Amazon and the S&P 500, buy and hold did better.
 
 ![Backtest](figures/c7-10-backtest.png)
@@ -73,8 +73,8 @@ Follows the Kaggle notebook [Building an Asset Trading Strategy](https://www.kag
 - High beta did not pay more: the third of stocks with the lowest beta had a median Sharpe of 0.20, against 0.10 for the highest third.
 - Domestic companies and commodity exporters form two blocks with little correlation between them.
 - Momentum was the only factor with a positive return (7.9% a year long-short), but with a t-stat of 1.3.
-- With monthly out-of-sample rebalancing and costs, every portfolio rule beat BOVA11. Minimum variance had the smallest drawdown (-35% against -47%) without having to forecast returns.
-- In the 99% VaR backtest, only the historical method passed the Kupiec test.
+- With monthly out-of-sample rebalancing and costs, every portfolio rule beat BOVA11. Minimum variance had the smallest drawdown (-35% against -47%) without having to forecast returns. The universe uses today's tickers and leaves out companies that delisted, so this survivorship bias makes the rules look better than they would have been, especially the ones that buy past winners.
+- In the 99% VaR backtest on the Ibovespa, only the historical method (500-day window) passed the Kupiec test. [Lastro](https://github.com/GabrielRicardo1/lastro) reaches a different verdict (plain historical rejected in about 70% of the stocks) because it tests something else: single stocks, a 250-day window and filtered historical simulation (FHS), which is not used here. A diversified index with a longer window is easier for plain historical VaR than a single stock.
 
 ![Portfolios](figures/c8-8-carteiras.png)
 
@@ -85,17 +85,18 @@ Nothing here is investment advice.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -c constraints.txt   # constraints.txt: the versions of the last run
 
 python reproduce.py              # runs the 8 scenes in order and builds the deck
 python reproduce.py 6 7 8        # only the market scenes (they do not need the Olist dataset)
+python reproduce.py --en         # English copies of the charts in figures/en/ (the notebooks are not changed)
 ```
 
 The notebooks can also be opened one at a time in Jupyter, from the `notebooks/` folder. Each notebook saves its charts to `figures/`.
 
 `presentation/export.ps1` exports the PDF and the slide images used on the site (requires PowerPoint on Windows). To view the site locally, open `index.html` in a browser. On GitHub Pages, publish from the `main` branch, root folder.
 
-The site is also in English: the PT-BR | EN switch in the menu changes the language and saves the choice in the browser. The texts live in `site/i18n/` and `node --test site/` checks both versions (the charts and slides stay in Portuguese).
+The site is also in English: the PT-BR | EN switch in the menu changes the language and saves the choice in the browser. The texts live in `site/i18n/` and `node --test site/*.test.mjs` checks both versions The charts switch too: `python reproduce.py --en` runs the notebooks with `OLIST_FIG_LANG=en`, and `notebooks/figure_lang.py` translates every text of each chart with `notebooks/figures_en.json` and writes it to `figures/en/` with English number formats. The slides stay in Portuguese.
 
 ## Data
 
@@ -135,6 +136,7 @@ olist-storytelling/
 ├── reproduce.py                runs the notebooks and builds the deck
 ├── requirements.txt
 ├── requirements-ci.txt         only what the tests need
+├── constraints.txt             package versions of the last run of the notebooks
 ├── site/                       site css and js
 ├── notebooks/
 │   ├── scene-1 ... scene-5     part 1: Olist's operation
@@ -142,8 +144,9 @@ olist-storytelling/
 │   ├── prep.py                 loads the Olist data and builds deduplicated tables
 │   ├── style.py                colors and chart helpers for part 1
 │   ├── market.py               B3, Yahoo Finance and Central Bank data collection, portfolio metrics
-│   └── market_style.py         dark theme for the market charts
-├── figures/                    charts exported by the notebooks (c1-* to c8-*)
+│   ├── market_style.py         dark theme for the market charts
+│   └── figure_lang.py          English copies of the charts (figures/en/), with figures_en.json
+├── figures/                    charts exported by the notebooks (c1-* to c8-*); en/ has the English copies
 ├── presentation/
 │   ├── build_slides.py         builds the .pptx from the data
 │   ├── export.ps1              exports the PDF and slide images (requires PowerPoint)

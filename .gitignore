@@ -16,3 +16,4 @@ venv/
 Thumbs.db
 desktop.ini
 catboost_info/
+figures/en/missing.txt

@@ -1,4 +1,5 @@
 """Visual style and number formatting used across the project notebooks."""
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -105,4 +106,8 @@ def hbar_ranking(ax, series, highlight=(), color=BLUE, fmt=thousands, reference=
 
 
 def save(fig, name):
-    fig.savefig(FIGURES / f'{name}.png')
+    if os.environ.get('OLIST_FIG_LANG') == 'en':  # English copy for the site, see figure_lang.py
+        from figure_lang import save_english
+        save_english(fig, FIGURES / 'en' / f'{name}.png')
+    else:
+        fig.savefig(FIGURES / f'{name}.png')

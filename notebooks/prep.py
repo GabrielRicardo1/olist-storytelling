@@ -124,7 +124,10 @@ def orders_table(df):
     orders['mes'] = purchase.dt.to_period('M')
     orders['dias_entrega'] = (orders['order_delivered_customer_date'] - purchase) / day
     orders['dias_estimados'] = (orders['order_estimated_delivery_date'] - purchase) / day
-    orders['folga'] = (orders['order_estimated_delivery_date'] - orders['order_delivered_customer_date']) / day
+    # slack in calendar days: the estimate is a date (always 00:00), so comparing it with the delivery timestamp
+    # would count an order delivered in the afternoon of the promised day as late
+    orders['folga'] = (orders['order_estimated_delivery_date'].dt.normalize()
+                       - orders['order_delivered_customer_date'].dt.normalize()) / day
     orders['cidade'] = [city_name(c, st) for c, st in zip(orders['customer_city'], orders['customer_state'])]
     return orders
 

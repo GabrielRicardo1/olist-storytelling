@@ -1,4 +1,4 @@
-// i18n checks for the site: node --test site/
+// i18n checks for the site: node --test site/*.test.mjs
 // Key parity, empty values, keys used in the HTML and JS, visible text without a key and matching numbers in both languages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,8 +13,8 @@ const CONFIG = {
   pages: ['../index.html'],
   scripts: ['site.js'],
   dynamicKeys: [],
-  // texts that are not translated: language names in the switch
-  allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English'],
+  // texts that are not translated: language names in the switch and the GR monogram (aria-hidden, the link has a translated label)
+  allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English', 'G', 'R'],
   // keys where English writes times or dates differently (22h -> 10 p.m., 26/10/2026 -> October 26, 2026)
   differentNumbers: ['vendas.achado.5', 'satisfacao.achado.4', 'renda-variavel.achado.3'],
 };
@@ -206,4 +206,17 @@ test('English texts without dashes or emoji', () => {
     assert.ok(!/[\u2013\u2014]/.test(v), `dash in ${k}`);
     assert.ok(!/\p{Extended_Pictographic}/u.test(v), `emoji in ${k}`);
   }
+});
+
+test('every chart in the page has an English copy in figures/en/', () => {
+  const lacking = [];
+  for (const { rel, root: r } of pages) {
+    for (const el of walk(r)) {
+      const src = el.attrs && el.tag === 'img' ? el.attrs.src : '';
+      if (src && src.startsWith('figures/') && !fs.existsSync(path.join(here, '..', 'figures', 'en', src.slice(8)))) {
+        lacking.push(`${rel}: ${src}`);
+      }
+    }
+  }
+  assert.deepEqual(lacking, []);
 });

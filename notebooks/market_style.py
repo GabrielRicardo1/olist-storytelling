@@ -1,4 +1,5 @@
 """Visual style for the market notebooks: dark theme, green for gains and red for losses."""
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -89,4 +90,8 @@ def end_label(ax, series, color, text=None, dx=4):
 
 
 def save(fig, name):
-    fig.savefig(FIGURES / f'{name}.png')
+    if os.environ.get('OLIST_FIG_LANG') == 'en':  # English copy for the site, see figure_lang.py
+        from figure_lang import save_english
+        save_english(fig, FIGURES / 'en' / f'{name}.png')
+    else:
+        fig.savefig(FIGURES / f'{name}.png')

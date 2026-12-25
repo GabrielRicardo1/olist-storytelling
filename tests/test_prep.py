@@ -100,6 +100,19 @@ def test_orders_table_lead_times_in_fractional_days(data_dir):
     assert o2['cidade'] == 'Rio de Janeiro (RJ)'
 
 
+def test_slack_compares_calendar_dates_not_timestamps(data_dir):
+    # the estimate comes as a date at 00:00; delivering at 3 pm on that day is on time, not 0.6 day late
+    rows = [_row('d0', 1, 1, 'Boleto', 50.0, delivered='2017-05-10 15:00:00', estimated='2017-05-10 00:00:00'),
+            _row('d1', 1, 1, 'Boleto', 50.0, delivered='2017-05-11 15:00:00', estimated='2017-05-10 00:00:00'),
+            _row('e1', 1, 1, 'Boleto', 50.0, delivered='2017-05-09 23:59:00', estimated='2017-05-10 00:00:00')]
+    pd.DataFrame(rows).to_csv(data_dir / 'dataset1.csv', index=False)
+    orders = prep.orders_table(prep.load())
+    assert orders.loc['d0', 'folga'] == 0
+    assert not orders.loc['d0', 'folga'] < 0  # on the promised day: on time
+    assert orders.loc['d1', 'folga'] == -1  # one day after: 1 day late
+    assert orders.loc['e1', 'folga'] == 1  # the evening before: 1 day early
+
+
 def test_items_table_has_one_row_per_item_with_price_plus_freight(data_dir):
     items = prep.items_table(prep.load())
     assert not items.duplicated(['order_id', 'order_item_id']).any()

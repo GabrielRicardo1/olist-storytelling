@@ -143,7 +143,9 @@ def compute():
     month = all_orders['order_purchase_timestamp'].dt.to_period('M')
     all_orders = all_orders[(month >= prep.START) & (month <= prep.END)]
     was_delivered = all_orders['order_status'] == 'delivered'
-    on_time = was_delivered & (all_orders['order_delivered_customer_date'] <= all_orders['order_estimated_delivery_date'])
+    # calendar dates: the estimate has no time of day, so a delivery on the promised day is on time
+    on_time = was_delivered & (all_orders['order_delivered_customer_date'].dt.normalize()
+                               <= all_orders['order_estimated_delivery_date'].dt.normalize())
     n['funnel'] = pd.Series({'Pedidos feitos': len(all_orders), 'Entregues': was_delivered.sum(),
                              'Entregues no prazo': on_time.sum(),
                              'No prazo e nota 4 ou 5': (on_time & (all_orders['review_score'] >= 4)).sum()})
@@ -444,12 +446,12 @@ def build(n, tmp_dir):
                        (0, 0, f'R$ {monthly["receita"].iloc[0] / 1e3:.0f} mil', XL_LABEL_POSITION.RIGHT)])
     side_note(s, 9.9, 2.3, 2.9, [
              '2017 foi de crescimento contínuo, mês a mês.',
-        'Depois da Black Friday o volume não voltou ao nível anterior.',
+        'Novembro (Black Friday) foi o pico; em 2018 a receita ficou perto de R$ 1 milhão por mês.',
         f'De jan a ago, 2018 teve {br(orders_mult)}x os pedidos do mesmo período de 2017.',
     ])
     s.notes_slide.notes_text_frame.text = (
-        'O crescimento de 2017 é constante e a Black Friday funciona como um degrau: '
-        'o patamar de 2018 fica perto do pico de novembro.')
+        'O crescimento de 2017 é constante e já vinha antes de novembro. A Black Friday é o pico da série, e o '
+        'patamar de 2018 fica perto dele, sem que dê para dizer que um causou o outro.')
 
     # 4. horizontal metrics
     s = new_slide()
@@ -562,8 +564,8 @@ def build(n, tmp_dir):
     # 11. delay vs review score
     s = new_slide()
     band_scores = n['score_by_band']
-    header(s, 'Satisfação', f'Com atraso, a nota 1 passa de {score1[False] * 100:.0f}% para '
-                            f'{score1[True] * 100:.0f}% dos pedidos', num)
+    header(s, 'Satisfação', f'Nota média acima de 4 no prazo e de {br(band_scores.iloc[-1], 2)} com 8 dias ou mais '
+                            'de atraso', num)
     bar_chart(s, 0.5, 1.9, 8.6, 4.8, list(band_scores.index), list(band_scores.values),
               [BLUE, BLUE, ORANGE, ORANGE, ORANGE], '0.00', horizontal=False, maximum=5)
     card(s, 9.5, 2.1, 3.3, 2.15, f'{n["sat_late"] * 100:.0f}%', 'de satisfeitos entre clientes que tiveram '
@@ -574,7 +576,8 @@ def build(n, tmp_dir):
              size=11, color=TEXT_2)
     s.notes_slide.notes_text_frame.text = (
         'Chegar antes do prazo não aumenta a nota: uma semana antes ou no dia dá praticamente o mesmo. '
-        'Passou do prazo, a nota despenca.')
+        f'Passou do prazo, a nota despenca: a nota 1 vai de {score1[False] * 100:.0f}% para {score1[True] * 100:.0f}% '
+        'dos pedidos. O atraso é contado em dias de calendário, então entregar no dia prometido conta como no prazo.')
 
     # 12. review score by month
     s = new_slide()
@@ -779,7 +782,8 @@ def build(n, tmp_dir):
     ], size=15, color=M_TEXT_2)
     s.notes_slide.notes_text_frame.text = (
         'Reproduzi um notebook popular do Kaggle com MGLU3. O resultado se repete, mas uma referência simples mostra '
-        'que o modelo não está prevendo nada.')
+        'que o modelo não está prevendo nada. A margem de erro trata cada dia do teste como independente; como os '
+        'alvos de 5 pregões se sobrepõem, a margem real é mais larga, o que reforça o empate.')
 
     # backtest
     s = new_market_slide()
@@ -797,22 +801,24 @@ def build(n, tmp_dir):
     colors_sh = [M_UP if k == 'Mínima variância' else M_TEXT_2 if k == 'BOVA11' else M_CYAN for k in sh]
     bar_chart(s, 0.5, 2.0, 8.0, 4.6, list(sh), list(sh.values()), colors_sh, '0.00',
               maximum=0.65, text_color=M_TEXT, label_size=14)
-    text_box(s, 0.6, 6.65, 8, 0.25, 'Sharpe sobre o CDI, jan/2014 a nov/2026, rebalanceamento mensal com custos',
-             size=11, color=M_TEXT_2)
+    text_box(s, 0.6, 6.65, 12.1, 0.25, 'Sharpe sobre o CDI, jan/2014 a nov/2026, rebalanceamento mensal com custos. '
+             'Só ações listadas hoje, o que cria viés de sobrevivência a favor das regras', size=11, color=M_TEXT_2)
     dark_card(s, 9.0, 2.1, 3.75, 2.1, pct_br(mk['minvar_dd']),
               f'queda máxima da mínima variância; o BOVA11 chegou a cair {pct_br(-mk["bova_dd"])}', M_UP, number_size=34)
     dark_card(s, 9.0, 4.45, 3.75, 2.1, pct_br(mk['bova_annual'], 1),
               f'ao ano do BOVA11, menos de um ponto acima do CDI ({pct_br(mk["cdi_annual"], 1)})', M_GOLD, number_size=34)
     s.notes_slide.notes_text_frame.text = (
         'Máximo Sharpe e momento renderam mais, mas dependem do fator momento, que não é estatisticamente sólido no '
-        'período. A mínima variância não precisa prever retorno.')
+        'período. A mínima variância não precisa prever retorno. O universo deixa de fora quem saiu da bolsa, então '
+        'o resultado das regras tende a ser otimista.')
 
     # tails
     s = new_market_slide()
     market_header(s, 'Cena 8, risco')
     figure(s, 'c8-2-caudas', y=0.95, h=4.9)
-    text_box(s, 0.6, 6.05, 12.1, 0.8, 'No backtest do VaR de 99% em um dia, só o método histórico passou no teste de '
-                                      'Kupiec. Medir risco com a curva normal subestima os dias ruins.', size=16, color=M_TEXT)
+    text_box(s, 0.6, 6.05, 12.1, 0.8, 'No backtest do VaR de 99% do Ibovespa em um dia, com janela de 500 pregões, só o '
+                                      'método histórico passou no teste de Kupiec. Medir risco com a curva normal '
+                                      'subestima os dias ruins.', size=16, color=M_TEXT)
     s.notes_slide.notes_text_frame.text = (
         'Os piores dias do Ibovespa foram em março de 2020 e em 26/10/2026, todos perto de 14% de queda.')
 
