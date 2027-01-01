@@ -9,7 +9,7 @@ python-pptx>=1.0
 lxml
 yfinance>=0.2.50
 scikit-learn>=1.5
-xgboost>=2.0
+xgboost>=3.5.0
 catboost>=1.2
 shap>=0.45
 scipy>=1.11
